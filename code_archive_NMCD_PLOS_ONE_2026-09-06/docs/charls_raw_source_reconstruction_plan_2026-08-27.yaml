@@ -1,0 +1,47 @@
+contract_version: "1.0"
+analysis_id: charls_raw_source_reconstruction_2026-08-27
+status: EXECUTION_PLANNED
+research_question: >-
+  Can the CHARLS 2015 common-five-marker mortality analysis be rebuilt from
+  official baseline modules and wave-specific Sample Information files without
+  relying on the legacy prepared cohort for construction?
+study_unit: participant
+baseline: CHARLS 2015 blood-collection wave
+source_modules:
+  - CHARLS_2015/Blood.dta
+  - CHARLS_2015/Biomarker.dta
+  - CHARLS_2015/Demographic_Background.dta
+  - CHARLS_2015/Health_Status_and_Functioning.dta
+  - CHARLS_2015/Sample_Infor.dta
+  - CHARLS_2018/Sample_Infor.dta
+  - CHARLS_2020/Sample_Infor.dta
+outcome_definition:
+  legacy_compatible: >-
+    death flag in the 2018 Sample Information file gives event time 3 years;
+    death flag in the 2020 file gives event time 5 years; otherwise censor at
+    5.5 years. This is an audit of the supplied analytic-file convention.
+  wave_aware_sensitivity: >-
+    confirmed death in 2018 or 2020 gives event time 3 or 5 years,
+    respectively; confirmed alive in 2020 is censored at 5 years; confirmed
+    alive only in 2018 is censored at 3 years; participants without a
+    post-baseline record are excluded from this sensitivity.
+baseline_exclusions:
+  - age under 45 years
+  - source-defined baseline cardiovascular disease (heart disease or stroke)
+  - source-defined baseline cancer
+  - eGFR below 15 mL/min/1.73 m2 using the stated 2009 CKD-EPI creatinine equation
+  - more than two missing core biomarkers
+score:
+  markers: [log total cholesterol, log HDL cholesterol, SBP, DBP, BMI]
+  reference: age 45-55 years, BMI 18.5 to less than 25 kg/m2, glucose under 126 mg/dL
+  covariance: Ledoit-Wolf shrinkage
+  model: Cox proportional hazards, age and official sex adjusted
+  expanded_sensitivity: >-
+    age, official sex, three-level education (codes 1--3, 4--5, 6--11),
+    smoking and alcohol; education is collapsed to avoid empty event cells.
+diagnostics:
+  - compare source values and outcome flags with the supplied prepared file as an audit only
+  - report sequential counts, field mapping, source-file hashes, and proportional-hazards test
+boundaries:
+  - no participant-level source data will be copied into the project
+  - the source rebuild is not substituted into the manuscript unless the model and cohort definitions are fully auditable

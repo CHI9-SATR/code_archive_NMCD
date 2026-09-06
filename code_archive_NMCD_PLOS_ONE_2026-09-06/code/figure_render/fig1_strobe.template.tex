@@ -1,0 +1,51 @@
+% fig1_strobe.tex — STROBE study-flow diagram for network_cmin manuscript (v4 layout)
+% Style: flat black-white-gray TikZ per research-flowchart-style memory; NO gray
+% group-plates (removed per author request); larger, more legible modules.
+% Layout v4: wide two-column side-by-side (CHARLS | NHANES) with exclusion
+% boxes on the outer right of each cohort, rotated phase-band labels on the
+% far left, and linked NHANES analytic branches at the bottom.
+% Compile: pdflatex fig1_strobe.tex  (produces fig1_strobe.pdf)
+% Vector SVG: pdftocairo -svg fig1_strobe.pdf fig1_strobe.svg
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=black!80, rounded corners=2pt, align=center, text width=5.1cm, minimum height=1.12cm, inner sep=5pt, fill=white},
+  final/.style={box, draw=black, line width=1pt},
+  excl/.style={draw=black!55, rounded corners=2pt, align=center, text width=3.05cm, minimum height=1.0cm, inner sep=4pt, fill=black!4, font=\scriptsize},
+  arrow/.style={-{Stealth[length=2.2mm]}, line width=.8pt},
+  side/.style={-{Stealth[length=2mm]}, line width=.65pt, draw=black!55}
+]
+\node[box] (ch0) at (0,7.0) {\textbf{CHARLS 2015 blood collection}\\$n=@@CHARLS_SOURCE_N@@$};
+\node[excl, right=1.0cm of ch0] (che1) {Excluded: age $<45$ y, $n=@@CHARLS_AGE_EXCLUDED_N@@$};
+\node[box, below=1.35cm of ch0] (ch1) {Age $\geq45$ y, $n=@@CHARLS_AGE_ELIGIBLE_N@@$};
+\node[excl, right=1.0cm of ch1] (che2) {Excluded: baseline heart disease, stroke or cancer, $n=@@CHARLS_DISEASE_EXCLUDED_N@@$};
+\node[box, below=1.35cm of ch1] (ch2) {No baseline CVD/cancer, $n=@@CHARLS_NO_DISEASE_N@@$};
+\node[excl, right=1.0cm of ch2] (che3) {Excluded: eGFR $<15$, $n=@@CHARLS_EGFR_EXCLUDED_N@@$; $\geq3$ missing core biomarkers, $n=@@CHARLS_MISSING_EXCLUDED_N@@$};
+\node[final, below=1.35cm of ch2] (ch3) {\textbf{CHARLS source-rebuilt 9-marker cohort}\\$n=@@CHARLS_FINAL_N@@$; @@CHARLS_DEATHS@@ all-cause deaths\\@@CHARLS_FOLLOWUP_YEARS@@\\death status recorded in 2018/2020 tracking};
+\draw[arrow] (ch0)--(ch1); \draw[arrow] (ch1)--(ch2); \draw[arrow] (ch2)--(ch3);
+\draw[side] (ch0)--(che1); \draw[side] (ch1)--(che2); \draw[side] (ch2)--(che3);
+
+\node[box] (nhsrc) at (11.0,7.0) {\textbf{NHANES public-use data (1999--2018)}\\Common source for the 6-marker and CRP-inclusive analytic branches};
+\node[box] (nh0) at (11.0,4.8) {\textbf{NHANES 1999--2016 6-marker branch}\\mortality-eligible participants, $n=@@NHANES_ELIGIBLE_N@@$};
+\node[excl, right=1.0cm of nh0] (nhe1) {Excluded: age $<45$ y, $n=@@NHANES_AGE_EXCLUDED_N@@$};
+\node[box] (nh1) at (11.0,3.0) {Age $\geq45$ y, $n=@@NHANES_AGE_ELIGIBLE_N@@$};
+\node[excl] (nhe2) at (17.1,3.0) {Excluded: baseline CVD or cancer, $n=@@NHANES_DISEASE_EXCLUDED_N@@$};
+\node[box] (nh2) at (11.0,1.2) {No baseline CVD/cancer, $n=@@NHANES_NO_DISEASE_N@@$};
+\node[excl] (nhe3) at (17.1,1.2) {Excluded: implausible BMI/BP, $n=@@NHANES_IMPLAUSIBLE_EXCLUDED_N@@$};
+\node[final] (nh3) at (11.0,-0.8) {\textbf{NHANES pooled 6-marker cohort}\\$n=@@NHANES_FINAL_N@@$; @@NHANES_DEATHS@@ all-cause and @@NHANES_CVD_DEATHS@@ CVD deaths\\median follow-up @@NHANES_FOLLOWUP_YEARS@@ y};
+\draw[arrow] (nhsrc)--node[right, font=\scriptsize]{6-marker branch} (nh0);
+\draw[arrow] (nh0)--(nh1); \draw[arrow] (nh1)--(nh2); \draw[arrow] (nh2)--(nh3);
+\draw[side] (nh0)--(nhe1); \draw[side] (nh1)--(nhe2); \draw[side] (nh2)--(nhe3);
+
+\node[box] (crp0) at (0,-4.35) {\textbf{CRP-inclusive analytical pool}\\parallel CRP branch: 1999--2000, 2015--2016 and 2017--2018\\$n=@@CRP_POOL_N@@$; @@CRP_POOL_DEATHS@@ all-cause deaths; median follow-up @@CRP_POOL_FOLLOWUP_YEARS@@ y};
+\node[final] (full6) at (11.0,-4.35) {\textbf{Three-cycle full6 cohort}\\1999--2000 ($n=@@FULL6_3CYCLE_1999_N@@$) + 2015--2016 ($n=@@FULL6_3CYCLE_I_N@@$) + 2017--2018 ($n=@@FULL6_3CYCLE_J_N@@$)\\$n=@@FULL6_3CYCLE_N@@$; @@FULL6_3CYCLE_DEATHS@@ all-cause and @@FULL6_3CYCLE_CVD_DEATHS@@ CVD deaths\\median follow-up @@FULL6_3CYCLE_FOLLOWUP_YEARS@@ y};
+\node[excl] (full6e) at (0,-6.65) {Excluded: missing BMI, SBP, or DBP, $n=@@FULL6_3CYCLE_MISSING_BMI_BP_EXCLUDED_N@@$};
+\draw[side, dashed] (nhsrc.south west) -- ++(-1.0,0) |- node[pos=.18, right, font=\scriptsize, align=center]{CRP branch} (crp0.north east);
+\draw[arrow] (crp0.east) -- node[above, font=\scriptsize, align=center]{all three cycles with co-measured\\BMI and blood pressure} (full6.west);
+\draw[side] (crp0.south) -- (full6e.north);
+\end{tikzpicture}
+\end{document}

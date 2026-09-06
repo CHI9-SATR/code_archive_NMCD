@@ -1,0 +1,87 @@
+{
+  "analysis_id": "nhanes_common5_component_2026-08-27",
+  "inputs": [
+    "data/nhanes_raw.csv"
+  ],
+  "score": {
+    "markers": [
+      "log total cholesterol",
+      "log HDL cholesterol",
+      "systolic BP",
+      "diastolic BP",
+      "BMI"
+    ],
+    "reference": "Within-NHANES-wave age 45-55, BMI 18.5-<25, glucose <126 mg/dL participants; Ledoit-Wolf covariance.",
+    "missingness": "Complete cases for all five score markers; no imputation."
+  },
+  "cohort_audits": {
+    "NHANES": {
+      "n": 15339,
+      "deaths": 2648,
+      "reference_n_by_wave": {
+        "B": 78,
+        "C": 65,
+        "D": 87,
+        "E": 90,
+        "F": 104,
+        "G": 85,
+        "H": 104,
+        "I": 82
+      }
+    }
+  },
+  "results": {
+    "nhanes_primary": {
+      "label": "NHANES common-five, age/sex, wave-stratified",
+      "n": 15339,
+      "deaths": 2648,
+      "hr": 1.133896,
+      "ci_low": 1.087871,
+      "ci_high": 1.181869,
+      "p": 2.787244072687682e-09,
+      "ph_test_p_rank": 0.911216,
+      "covariates": [
+        "age",
+        "male"
+      ],
+      "stratified_by": "wave"
+    },
+    "nhanes_expanded_sensitivity": {
+      "label": "NHANES common-five, age/sex/education/smoking, wave-stratified",
+      "n": 15323,
+      "deaths": 2643,
+      "hr": 1.14831,
+      "ci_low": 1.101388,
+      "ci_high": 1.197232,
+      "p": 8.211278183743338e-11,
+      "ph_test_p_rank": 0.953803,
+      "covariates": [
+        "age",
+        "male",
+        "edu_level",
+        "smoke_code"
+      ],
+      "stratified_by": "wave"
+    },
+    "nhanes_tertile_sensitivity": {
+      "label": "NHANES T3 versus T1, wave-stratified",
+      "n": 10226,
+      "deaths": 1716,
+      "hr": 1.203382,
+      "ci_low": 1.088462,
+      "ci_high": 1.330437,
+      "p": 0.0003,
+      "ph_test_p_rank": 0.988082,
+      "covariates": [
+        "age",
+        "male"
+      ],
+      "stratified_by": "wave"
+    }
+  },
+  "limitations": [
+    "This script deliberately does not analyse the legacy prepared CHARLS file; the current CHARLS estimates are generated from official modules by charls_raw_source_reconstruction.py.",
+    "The NHANES score has wave-specific centroids and covariance matrices and is an association measure, not a transported clinical prediction score.",
+    "No clinical risk-score comparison, survey-design variance estimation, or causal interpretation is performed."
+  ]
+}

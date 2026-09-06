@@ -1,0 +1,6 @@
+executed_utc=2026-08-27T09:29:43+00:00
+python=3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+source_root=external official CHARLS modules (not redistributed)
+source_script=charls_raw_source_reconstruction.py
+output_json=C:\Users\kkkk\Documents\Codex\2026-08-26\r3-c-users-kkkk-documents-codex\outputs\network_cmin_EJPC_submission_ready_candidate_2026-08-26\data\charls_raw_source_reconstruction_2026-08-27.json
+output_markdown=C:\Users\kkkk\Documents\Codex\2026-08-26\r3-c-users-kkkk-documents-codex\outputs\network_cmin_EJPC_submission_ready_candidate_2026-08-26\docs\charls_raw_source_reconstruction_2026-08-27.md

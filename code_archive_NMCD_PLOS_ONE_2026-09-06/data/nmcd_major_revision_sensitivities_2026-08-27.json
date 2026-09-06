@@ -1,0 +1,149 @@
+{
+  "analysis_id": "nmcd_major_revision_sensitivities_2026-08-27",
+  "inputs": [
+    "official CHARLS modules supplied via --charls-root",
+    "data/nhanes_raw.csv",
+    "data/charls_raw_source_reconstruction_2026-08-27.json",
+    "data/nhanes_common5_results_2026-08-27.json",
+    "data/full6_threecycle_results_2026-08-26.json",
+    "data/expanded_analysis_results_2026-08-26.json"
+  ],
+  "charls_missing_category_sensitivity": {
+    "healthy_reference_n": 1988,
+    "result": {
+      "label": "CHARLS common-five, age/sex/education/smoking/alcohol with explicit missing categories",
+      "n": 10307,
+      "deaths": 622,
+      "hr": 1.03827,
+      "ci_low": 0.98594,
+      "ci_high": 1.093378,
+      "p": 0.15464,
+      "ph_test_p_rank": 0.428172,
+      "covariates": "age, sex, grouped education, smoking, alcohol; missing category for each non-demographic covariate",
+      "missing_values_retained": {
+        "education_group": 2153,
+        "smoking": 5812,
+        "alcohol": 12
+      },
+      "interpretation": "Sensitivity to complete-case selection only; a missing category is not multiple imputation and does not by itself remove residual confounding."
+    }
+  },
+  "nhanes_sampling_weighted_robust_sensitivity": {
+    "reference_n_by_wave": {
+      "B": 78,
+      "C": 65,
+      "D": 87,
+      "E": 90,
+      "F": 104,
+      "G": 85,
+      "H": 104,
+      "I": 82
+    },
+    "result": {
+      "label": "NHANES common-five, sampling-weighted robust-variance age/sex model, wave-stratified",
+      "n": 15339,
+      "deaths": 2648,
+      "hr": 1.192924,
+      "ci_low": 1.129314,
+      "ci_high": 1.260116,
+      "p": 2.794997057072624e-10,
+      "ph_test_p_rank": 0.999989,
+      "weight_field": "svy_weight",
+      "weight_sum": 608997619.056297,
+      "weight_median": 24548.135184,
+      "weight_min": 1881.452434,
+      "weight_max": 242386.660766,
+      "variance_method": "Cox sandwich/robust variance as implemented by lifelines",
+      "design_boundary": "Not a complete NHANES design-based variance analysis: the local analytic input contains no primary sampling-unit or strata variables."
+    }
+  },
+  "cross_cohort_effect_difference": {
+    "unweighted_nhanes_primary": {
+      "label": "CHARLS versus manuscript NHANES common-five primary",
+      "charls_hr": 1.039726,
+      "nhanes_hr": 1.133896,
+      "log_hr_difference_nhanes_minus_charls": 0.086702,
+      "se": 0.033999,
+      "z": 2.55018,
+      "p": 0.010767,
+      "interpretation": "A two-cohort difference test; it quantifies heterogeneity but cannot identify its cause (population, measurement, follow-up, or modelling differences)."
+    },
+    "weighted_robust_nhanes_sensitivity": {
+      "label": "CHARLS versus NHANES sampling-weighted robust sensitivity",
+      "charls_hr": 1.039726,
+      "nhanes_hr": 1.192924,
+      "log_hr_difference_nhanes_minus_charls": 0.13745,
+      "se": 0.038608,
+      "z": 3.560172,
+      "p": 0.000371,
+      "interpretation": "A two-cohort difference test; it quantifies heterogeneity but cannot identify its cause (population, measurement, follow-up, or modelling differences)."
+    }
+  },
+  "exploratory_high_dm_family_bh_fdr": {
+    "family_definition": "The nine high-DM versus low-DM contrasts in manuscript Table 3; overlapping cohorts and marker sets mean this is a transparency sensitivity, not independent confirmatory testing.",
+    "method": "Benjamini-Hochberg false-discovery-rate adjustment across all nine displayed Table 3 contrasts.",
+    "results": [
+      {
+        "row": "Pooled lab-only (CRP+TC+HDL)",
+        "p": 0.0051,
+        "bh_fdr_q": 0.006557
+      },
+      {
+        "row": "Pooled no-CRP (TC+HDL)",
+        "p": 0.00091,
+        "bh_fdr_q": 0.002047
+      },
+      {
+        "row": "Three-cycle full6",
+        "p": 0.000497,
+        "bh_fdr_q": 0.002047
+      },
+      {
+        "row": "Cycle I/J pooled lab3",
+        "p": 0.1188,
+        "bh_fdr_q": 0.131599
+      },
+      {
+        "row": "Cycle I/J pooled full6",
+        "p": 0.000289,
+        "bh_fdr_q": 0.002047
+      },
+      {
+        "row": "Cycle I/J full6 no-CRP",
+        "p": 0.0008,
+        "bh_fdr_q": 0.002047
+      },
+      {
+        "row": "Cycle I/J full8",
+        "p": 0.002,
+        "bh_fdr_q": 0.003
+      },
+      {
+        "row": "Cycle I full6",
+        "p": 0.0012,
+        "bh_fdr_q": 0.00216
+      },
+      {
+        "row": "CHARLS 9-marker",
+        "p": 0.131599,
+        "bh_fdr_q": 0.131599
+      }
+    ]
+  },
+  "unresolved_design_gap": {
+    "status": "INSUFFICIENT_FOR_DESIGN_BASED_NHANES_VARIANCE",
+    "critical_fields_absent_from_local_inputs": [
+      "NHANES PSU",
+      "NHANES strata"
+    ],
+    "why_not_recoverable": "Neither field can be derived from WTMEC2YR/svy_weight, biomarkers, mortality linkage, or survey wave.",
+    "current_handling": "Sampling-weighted robust-variance sensitivity is reported with an explicit non-design-based boundary.",
+    "required_supplement": "Official NHANES DEMO files containing SDMVPSU and SDMVSTRA for every analysed cycle, linked to the retained SEQN records before a survey-design Cox analysis."
+  },
+  "interpretation_boundary": [
+    "All estimates are observational associations, not causal effects or clinical prediction validation.",
+    "The weighted Cox sensitivity does not solve the full complex-survey variance problem.",
+    "FDR adjustment does not make post hoc, overlapping subgroup contrasts confirmatory.",
+    "The formal effect-difference test confirms that cross-cohort heterogeneity must remain explicit rather than pooled away."
+  ]
+}

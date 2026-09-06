@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,multirow,hyperref,setspace,amsmath,amsfonts}
+\usepackage{caption,enumitem}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small Cardiometabolic Biomarker Distance — Supplementary Materials}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Supplementary Materials}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\vspace{-1cm}
+\textbf{Manuscript:} Cardiometabolic biomarker network distance and mortality in Chinese and US population cohorts
+
+\section*{Figure S1. Kaplan--Meier estimates by risk-group classification}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/efigS1_nhanes_km.pdf}
+\caption{Kaplan--Meier estimates of all-cause mortality by the four-group risk classification in the NHANES pooled cohort, using the 6-marker network-distance score.}
+\end{figure}
+
+\section*{eTable S1. STROBE checklist}
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{STROBE checklist for the four analysis cohorts}
+\begin{tabular}{p{0.5cm}p{5.2cm}p{9.0cm}}
+\toprule
+Item & Recommendation & Reported \\
+\midrule
+1 & Title and abstract & Title and structured abstract, Methods, Results, Conclusions \\
+2 & Background / rationale & Background: cardiometabolic dysregulation and multivariable biomarker patterns \\
+3 & Objectives & Background: association, exploratory subgroup contrast, and marker-set breadth \\
+4 & Study design & Methods: retrospective binational cohort (CHARLS 2015, NHANES pooled) \\
+5 & Setting & Methods: community-based, China and United States \\
+6 & Participants & Methods: inclusion and exclusion criteria; exclusions enumerated \\
+7 & Variables & Methods: biomarker sets, outcome (all-cause / cardiovascular mortality), covariates \\
+8 & Data sources / measurement & Methods: National Death Index linkage, laboratory assays; Declaration: data availability \\
+9 & Bias & Methods: Ledoit--Wolf shrinkage, de-collinearing, healthy reference; Limitations: confounding, follow-up \\
+10 & Study size & Methods: cohort sizes and event counts (Table 1) \\
+11 & Quantitative variables & Methods: per-1-SD HR, Z-standardisation, tertiles \\
+12 & Statistical methods & Methods: Cox models, Schoenfeld residuals, C-index, NRI, IDI, stratified analysis \\
+13 & Participants / descriptive & Table 1: baseline characteristics of each cohort \\
+14 & Outcome data & Table 1 (deaths by cohort); Results (discordant-event counts) \\
+15 & Main results & Results and Tables 2--3 (HRs with CIs) \\
+16 & Other analyses & Results: NHANES exploratory metrics (Table S2), NHANES functional-form sensitivity (Table S3), subgroup analyses (Results) \\
+17 & Key results & Conclusions with summary effect estimates \\
+18 & Limitations & Discussion (Limitations): event counts, single/bi-national scope, imputation, confounding \\
+19 & Interpretation & Discussion: exploratory covariance-shaped distance associations versus global discrimination \\
+20 & Generalisability & Discussion: requires external multi-system replication \\
+21 & Funding & Declarations: no specific grant received \\
+22 & Ethics & Methods and Declarations: secondary analysis statement, original approvals, and original informed-consent statement \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+\footnotesize STROBE, Strengthening the Reporting of Observational Studies in Epidemiology.
+\end{table}
+
+\clearpage
+\section*{Table S2. Exploratory discrimination and reclassification metrics}
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Exploratory added discrimination of network distance over an age/sex/SBP base model for all-cause mortality in NHANES analyses.}
+\begin{tabular}{lcccc}
+\toprule
+Cohort / set & Global $\Delta$C & Subgroup $\Delta$C & NRI & IDI \\
+\midrule
+NHANES pooled (6-marker) & 0.0004 & $-$0.0003 & 0.051 & $<$0.001 \\
+CRP-inclusive pool (lab-only) & 0.0223 & 0.0069 & 0.291 & 0.014 \\
+Cycle I/J full6 & 0.0096 & 0.0197 & 0.101 & 0.003 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+\footnotesize $\Delta$C, change in Harrell C-index after adding network distance; subgroup, operational low-risk-proxy stratum; NRI/IDI, category-free continuous net reclassification improvement/integrated discrimination improvement at median follow-up. The age/sex/SBP base model is not a validated clinical risk score; these metrics are exploratory descriptive analyses.
+\end{table}
+
+\section*{Table S3. Functional-form sensitivity}
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Exploratory comparison of network distance (DM) and a mean-z linear composite of identical markers in NHANES analyses.}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{Per-1-SD HR} & \multicolumn{2}{c}{Subgroup HR} & \multicolumn{2}{c}{NRI} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Layer & DM & Linear & DM & Linear & DM & Linear \\
+\midrule
+NHANES pooled & 1.095 & 1.10 & 0.97 (0.79--1.18) & 0.93 (0.75--1.15) & 0.051 & $-$0.049 \\
+CRP-inclusive pool & 1.146 & 1.087 & 1.485 (1.13--1.96) & 1.14 (0.83--1.57) & 0.291 & 0.024 \\
+Cycle I/J full6 & 1.224 & 1.192 & 4.205 (1.93--9.14) & 1.33 (0.55--3.23) & 0.101 & 0.012 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+\footnotesize Per-1-SD HRs are age/sex-adjusted. Subgroup HR compares high-DM with low-DM participants within the operational low-risk-proxy stratum. These comparisons do not establish superiority over validated clinical risk tools.
+\end{table}
+
+\clearpage
+\section*{Table S4. Expanded adjustment and complete-marker sensitivity analysis}
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Exploratory all-cause mortality contrast for high versus low network distance in the operational low-proxy-risk stratum, NHANES cycles I/J full6.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{6.0cm}ccccc}
+\toprule
+Model & N & High/low DM (deaths) & HR (95\% CI) & P & Schoenfeld P$^a$ \\
+\midrule
+Age and sex & 1,987 & 261/1,726 (11/16) & 4.205 (1.934--9.141) & 0.0003 & 0.93 \\
+Age, sex, race/ethnicity and education & 1,985 & 261/1,724 (11/16) & 4.204 (1.925--9.181) & 0.0003 & 0.90 \\
+Expanded model, stratified by cycle & 1,985 & 261/1,724 (11/16) & 4.211 (1.926--9.207) & 0.0003 & 0.21 \\
+Complete-marker score, expanded model & 1,985 & 261/1,724 (11/16) & 4.204 (1.925--9.181) & 0.0003 & 0.90 \\
+\bottomrule
+\end{tabular}
+}
+\par\vspace{3pt}
+\footnotesize High DM is the upper tertile of the per-cycle healthy-reference Ledoit--Wolf Mahalanobis distance calculated from CRP, TC, HDL, SBP, DBP and BMI. The complete-marker score omits the three participants with missing TC or HDL rather than using biomarker median imputation. Race/ethnicity and education were modeled categorically; education codes for refused/unknown responses were excluded. Score components were not added as covariates. $^a$Rank-transformed Schoenfeld residual test for high DM. These models are exploratory; the high-DM group has 11 deaths. The official masked-design analysis is limited to the primary 2001--2016 common-five model; it was not applied to this I/J exploratory marker-set sweep.
+\end{table}
+
+\clearpage
+\section*{Table S5. Major-revision sensitivity analyses for the common-five score}
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Sensitivity analyses addressing covariate missingness, sampling weights and cross-cohort heterogeneity.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{6.6cm}rrccc}
+\toprule
+Analysis & N & Deaths & HR (95\% CI) & P & PH-test P \\
+\midrule
+CHARLS: age, sex, education, smoking and alcohol; explicit missing categories & 10,307 & 622 & 1.038 (0.986--1.093) & 0.155 & 0.43 \\
+NHANES: supplied sampling weight, robust variance, age/sex, wave-stratified baseline hazards & 15,339 & 2,648 & 1.193 (1.129--1.260) & 2.8e-10 & 1.00 \\
+NHANES: official masked design; Taylor-linearized variance & 15,339 & 2,648 & 1.193 (1.131--1.258) & 1.4e-9 & not assessed \\
+\bottomrule
+\end{tabular}
+}
+\par\vspace{3pt}
+\footnotesize The CHARLS sensitivity retains score-complete participants by coding missing education (n=2,153), smoking (n=5,812) and alcohol (n=12) as explicit categories; it is not multiple imputation. The first NHANES row uses the supplied sampling-weight variable and a robust (sandwich) variance estimator; it is not design based. The second NHANES row links official public DEMO fields by SEQN, divides WTMEC2YR by eight for cycles B--I, and uses weighted Breslow Cox score linearization at masked PSU nested in masked stratum (120 strata, 244 PSUs, df = 124); it addresses design variance for the primary common-five association only. A two-independent-cohort log-HR difference test gave P=0.0108 for the manuscript primary estimates and P=0.00037 when the robust weighted NHANES estimate was used. These tests quantify heterogeneity; they cannot attribute it to population, measurement, follow-up or modelling differences.
+\end{table}
+
+\end{document}

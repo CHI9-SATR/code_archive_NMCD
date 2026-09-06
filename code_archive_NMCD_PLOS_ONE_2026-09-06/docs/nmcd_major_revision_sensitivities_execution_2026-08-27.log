@@ -1,0 +1,9 @@
+executed_utc=2026-08-27T09:29:49+00:00
+python=3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+platform=Windows-10-10.0.19045-SP0
+pandas=2.3.3
+lifelines=0.30.3
+scipy=1.17.1
+charls_source_root=D:\CHARLS
+output_json=C:\Users\kkkk\Documents\Codex\2026-08-26\r3-c-users-kkkk-documents-codex\outputs\network_cmin_EJPC_submission_ready_candidate_2026-08-26\data\nmcd_major_revision_sensitivities_2026-08-27.json
+output_markdown=C:\Users\kkkk\Documents\Codex\2026-08-26\r3-c-users-kkkk-documents-codex\outputs\network_cmin_EJPC_submission_ready_candidate_2026-08-26\docs\NMCD_MAJOR_REVISION_STATISTICS_2026-08-27.md

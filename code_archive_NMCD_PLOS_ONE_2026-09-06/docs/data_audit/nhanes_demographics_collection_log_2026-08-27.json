@@ -1,0 +1,226 @@
+{
+  "collection_type": "official_CDC_public_NHANES_demographics_download",
+  "collection_utc": "2026-08-27T09:54:32+00:00",
+  "records": [
+    {
+      "cycle": "1999-2000",
+      "kind": "xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/DEMO.XPT",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\DEMO.XPT",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "bytes": 11500560,
+      "sha256": "a17bd1ebfd6007b8dc93f16259cb090678eb6c467a39363b7e932bba15febf89"
+    },
+    {
+      "cycle": "1999-2000",
+      "kind": "documentation",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/DEMO.htm",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\documentation\\DEMO.htm",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 339632,
+      "sha256": "3757ef13473397ba968273ee4e7d449c3e2dfa0adb45a0faabddd438ff3e23f9"
+    },
+    {
+      "cycle": "2001-2002",
+      "kind": "xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/DEMO_B.XPT",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\DEMO_B.XPT",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "bytes": 3273520,
+      "sha256": "6458dc2307cee244ab6ba26f70ec78c7b842ffc68e668bc43f0ab6b9737937d9"
+    },
+    {
+      "cycle": "2001-2002",
+      "kind": "documentation",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/DEMO_B.htm",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\documentation\\DEMO_B.htm",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 135103,
+      "sha256": "a2e47fd9692f9e62a4823f746bbdb60b67a67b60946ded4f7f30102ebcf20825"
+    },
+    {
+      "cycle": "2003-2004",
+      "kind": "xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/DEMO_C.XPT",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\DEMO_C.XPT",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "bytes": 3569840,
+      "sha256": "2a2fdb88263337bfa06f0516bfb419631595f0a0ee88fb96069bed13d1857c6f"
+    },
+    {
+      "cycle": "2003-2004",
+      "kind": "documentation",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/DEMO_C.htm",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\documentation\\DEMO_C.htm",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 149547,
+      "sha256": "d4193186dc2c10290c9b191acd4871a92c56250b8087b4becb50736383c417c3"
+    },
+    {
+      "cycle": "2005-2006",
+      "kind": "xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DEMO_D.XPT",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\DEMO_D.XPT",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "bytes": 3566560,
+      "sha256": "bf9cc79cce501b2fbe5aa8d5b403b618548d02d4aefeb528335cdd9f4c40a3af"
+    },
+    {
+      "cycle": "2005-2006",
+      "kind": "documentation",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DEMO_D.htm",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\documentation\\DEMO_D.htm",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 147978,
+      "sha256": "0aec18aba7676aa3ade3d925763c6852e9e2d85c6dadc90bdbe062723d5c60ee"
+    },
+    {
+      "cycle": "2007-2008",
+      "kind": "xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DEMO_E.XPT",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\DEMO_E.XPT",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "bytes": 3498080,
+      "sha256": "02b8e97703d04bc99769c751881bece51ac9ba68cf18a2992a45d3bdfb856147"
+    },
+    {
+      "cycle": "2007-2008",
+      "kind": "documentation",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DEMO_E.htm",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\documentation\\DEMO_E.htm",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 158272,
+      "sha256": "0bb161439f6a387f44f2afb642451193190d76a92ad6de6c7ae83668d4647a64"
+    },
+    {
+      "cycle": "2009-2010",
+      "kind": "xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DEMO_F.XPT",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\DEMO_F.XPT",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "bytes": 3631600,
+      "sha256": "78c4d4a6e5eafa9da3bbb24a90d140fef5d8c0cda932a7ff8ee609288d4fae07"
+    },
+    {
+      "cycle": "2009-2010",
+      "kind": "documentation",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DEMO_F.htm",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\documentation\\DEMO_F.htm",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 154401,
+      "sha256": "c3a26469d6f9f53bedf47f9313eba66fead267a6777e5aab43cf4184ec7b2564"
+    },
+    {
+      "cycle": "2011-2012",
+      "kind": "xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/DEMO_G.XPT",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\DEMO_G.XPT",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "bytes": 3753760,
+      "sha256": "eaf0525d1952626885af3e935415a1f66ad62c18698080e7354789c125af252d"
+    },
+    {
+      "cycle": "2011-2012",
+      "kind": "documentation",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/DEMO_G.htm",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\documentation\\DEMO_G.htm",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 167583,
+      "sha256": "5a8b2bc790f2a70705f035c398a76f7a8bbb5ec92323929cbbf04eb0428f59d7"
+    },
+    {
+      "cycle": "2013-2014",
+      "kind": "xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/DEMO_H.XPT",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\DEMO_H.XPT",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "bytes": 3833200,
+      "sha256": "f8f0cbb3085a323d4cde22349b164878fea1e64dbc404e65b5815c7816b547d7"
+    },
+    {
+      "cycle": "2013-2014",
+      "kind": "documentation",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/DEMO_H.htm",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\documentation\\DEMO_H.htm",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 170377,
+      "sha256": "686d31f7e0857fd0c16c9a9a4e9878ad1d6e3ec4cba9a904fcce4048c9506b68"
+    },
+    {
+      "cycle": "2015-2016",
+      "kind": "xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DEMO_I.XPT",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\DEMO_I.XPT",
+      "status": "already_present",
+      "bytes": 3756480,
+      "sha256": "c9297c6c37ae8f78f29be9568fa2a03cf3b112616a39afee04030fc775a66a0d"
+    },
+    {
+      "cycle": "2015-2016",
+      "kind": "documentation",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DEMO_I.htm",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\documentation\\DEMO_I.htm",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 172117,
+      "sha256": "ae488b8a00e7cdbae20f2fb279819dcb180b03373efa13abf784c52a0b82e473"
+    },
+    {
+      "cycle": "2017-2018",
+      "kind": "xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.XPT",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\DEMO_J.XPT",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "bytes": 3412720,
+      "sha256": "c0b46e0345ea19404928656277c8b0d10b0cca348a9b2fe4fc3c67e8b7ee73ec"
+    },
+    {
+      "cycle": "2017-2018",
+      "kind": "documentation",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm",
+      "path": "C:\\Users\\kkkk\\Documents\\Codex\\2026-08-26\\r3-c-users-kkkk-documents-codex\\outputs\\network_cmin_EJPC_submission_ready_candidate_2026-08-26\\data\\raw_public\\nhanes_demographics\\documentation\\DEMO_J.htm",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 167262,
+      "sha256": "07f8f1e7f884fab180ccf53c705652de9d663833fdad85b0d759919c8464cde0"
+    }
+  ],
+  "failures": [],
+  "raw_files_overwritten": false
+}

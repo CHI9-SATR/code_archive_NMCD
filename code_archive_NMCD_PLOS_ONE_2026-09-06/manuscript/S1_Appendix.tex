@@ -1,0 +1,109 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{caption}
+\usepackage[right]{lineno}
+\usepackage{hyperref}
+\graphicspath{{./}{../figures/}}
+\begin{document}
+\linenumbers
+\begin{center}
+{\Large\textbf{S1 Appendix. Exploratory and sensitivity analyses}}\\[0.4cm]
+\textit{Cohort-specific associations of covariance-adjusted cardiometabolic biomarker distance with mortality in Chinese and US population cohorts}
+\end{center}
+
+\section*{Scope}
+This appendix reports analyses not used to support the main conclusions: censoring conventions for CHARLS, expanded covariate adjustment, NHANES design sensitivity, exploratory high-distance subgroup contrasts, functional-form comparisons, and descriptive discrimination metrics. These analyses overlap in participants and marker sets and are hypothesis-generating.
+
+\section*{S1 Fig. Kaplan--Meier estimates by risk-group classification}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.82\textwidth]{S1_Fig.pdf}
+\caption{Kaplan--Meier estimates of all-cause mortality across four risk groups in pooled NHANES, using the six-marker distance. This classification is exploratory and is not a validated clinical risk score.}
+\end{figure}
+
+\clearpage
+\section*{S1 Table. Fixed-censoring and covariate sensitivities for the CHARLS common-five score}
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{lrrcc}
+\toprule
+Analysis & Participants & Deaths & HR (95\% CI) & P \\
+\midrule
+Primary interview-recorded time & 10,307 & 622 & 1.040 (0.987--1.095) & 0.143 \\
+Fixed 3-year censoring & 10,307 & 622 & 1.048 (0.999--1.099) & 0.055 \\
+Fixed 5-year censoring & 10,307 & 622 & 1.043 (0.994--1.095) & 0.088 \\
+Education, smoking, alcohol; complete cases & 3,623 & 339 & 1.040 (0.962--1.123) & 0.324 \\
+Explicit missing covariate categories & 10,307 & 622 & 1.038 (0.986--1.093) & 0.155 \\
+\bottomrule
+\end{tabular}
+\caption*{All models estimate all-cause mortality per 1-SD higher common-five distance and adjust for age and sex. Interview-recorded CHARLS event times are upper bounds.}
+\end{table}
+
+\section*{S2 Table. NHANES common-five design sensitivity}
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{lrrcc}
+\toprule
+Analysis & Participants & Deaths & HR (95\% CI) & P \\
+\midrule
+Age/sex, wave-stratified baseline & 15,339 & 2,648 & 1.134 (1.088--1.182) & 2.8e-9 \\
+Education/smoking sensitivity & 15,339 & 2,648 & 1.148 (1.101--1.197) & 8.2e-11 \\
+Supplied sampling weights, robust variance & 15,339 & 2,648 & 1.193 (1.129--1.260) & 2.8e-10 \\
+Masked-design Taylor-linearized variance & 15,339 & 2,648 & 1.193 (1.131--1.258) & 1.4e-9 \\
+\bottomrule
+\end{tabular}
+\caption*{The masked-design model used WTMEC2YR/8 for cycles B--I and masked PSU nested in masked stratum (120 strata, 244 PSUs; design df = 124).}
+\end{table}
+
+\section*{S3 Table. Exploratory high-distance subgroup contrasts}
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Marker set / cohort & High- vs low-distance deaths & HR (95\% CI) & P \\
+\midrule
+Pooled laboratory-only NHANES (CRP, TC, HDL) & 75 / 165 & 1.485 (1.126--1.958) & 0.005 \\
+Pooled laboratory-only NHANES, no CRP & 78 / 162 & 1.588 (1.208--2.087) & 9.1e-4 \\
+Three-cycle NHANES full6 & 28 / 139 & 2.08 (1.38--3.14) & 0.0005 \\
+Two-cycle NHANES full6 sensitivity & 11 / 16 & 4.21 (1.93--9.14) & 0.0003 \\
+Source-rebuilt CHARLS nine-marker & 22 / 44 & 1.49 (0.89--2.49) & 0.132 \\
+\bottomrule
+\end{tabular}
+\caption*{High vs low distance contrasts were calculated within operational low-proxy-risk strata. Analyses were post hoc and overlapping. The three-cycle full6 continuous per-SD model had evidence against proportional hazards (P = 0.005); these results do not establish a clinical subgroup effect.}
+\end{table}
+
+\section*{S4 Table. Exploratory discrimination and functional-form analyses}
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Layer & Global $\Delta$C & Subgroup $\Delta$C & NRI & IDI \\
+\midrule
+NHANES pooled six-marker & 0.0004 & -0.0003 & 0.051 & <0.001 \\
+CRP-inclusive laboratory-only pool & 0.0223 & 0.0069 & 0.291 & 0.014 \\
+Two-cycle NHANES full6 & 0.0096 & 0.0197 & 0.101 & 0.003 \\
+\bottomrule
+\end{tabular}
+\caption*{$\Delta$C is the change in Harrell C-index after adding distance to age, sex, and systolic blood pressure. NRI and IDI are category-free descriptive metrics. The base model is not a validated clinical risk score; these analyses do not demonstrate clinical reclassification or superiority over validated tools.}
+\end{table}
+
+\section*{S5 Table. STROBE reporting checklist}
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{p{0.8cm}p{4.0cm}p{8.0cm}}
+\toprule
+Item & Recommendation & Location in manuscript \\
+\midrule
+1--3 & Title, abstract, rationale and objectives & Title, Abstract, Introduction \\
+4--8 & Design, setting, participants, variables and data sources & Methods \\
+9--12 & Bias, study size, variables and statistical methods & Methods and S1 Appendix \\
+13--17 & Participants, outcome data, main and other results & Fig 1, Tables 1--2, Results \\
+18--21 & Limitations, interpretation, generalisability and funding & Discussion, Data availability, Acknowledgments \\
+22 & Ethics & Ethics statement \\
+\bottomrule
+\end{tabular}
+\caption*{STROBE, Strengthening the Reporting of Observational Studies in Epidemiology.}
+\end{table}
+\end{document}

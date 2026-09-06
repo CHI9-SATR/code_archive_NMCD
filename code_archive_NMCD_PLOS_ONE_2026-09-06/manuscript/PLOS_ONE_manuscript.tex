@@ -1,0 +1,159 @@
+% PLOS ONE initial-submission manuscript. Figures are intentionally omitted
+% from this PDF and supplied as separate Fig1.pdf and Fig2.pdf files.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{cite}
+\usepackage{nameref,hyperref}
+\usepackage[right]{lineno}
+\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+\usepackage{geometry}
+\geometry{left=1.3in,right=1in,top=0.85in,bottom=0.85in}
+\raggedright
+\setlength{\parindent}{0.5cm}
+\setlength{\textwidth}{5.25in}
+\setlength{\textheight}{8.75in}
+\renewcommand{\figurename}{Fig}
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+\bibliographystyle{unsrt}
+
+\begin{document}
+\vspace*{0.2in}
+\begin{flushleft}
+{\Large\textbf{Cohort-specific associations of covariance-adjusted cardiometabolic biomarker distance with mortality in Chinese and US population cohorts}}\\
+\vspace{0.2cm}
+Qingsong Gong\textsuperscript{1}, Yuzhi Fan\textsuperscript{1}, Sixuan Shao\textsuperscript{1}, Xiaohan Li\textsuperscript{1}, Yajing Du\textsuperscript{1}, Qingping Guo\textsuperscript{2*}\\
+\vspace{0.2cm}
+\textsuperscript{1}Changzhi Medical College, Changzhi, Shanxi, China\\
+\textsuperscript{2}Heji Hospital Affiliated to Changzhi Medical College, Changzhi, Shanxi, China\\
+* Corresponding author: kuijing198ffw@163.com
+\end{flushleft}
+
+\section*{Abstract}
+\textbf{Background.} Correlated cardiometabolic biomarkers may describe multivariate physiological deviation that is not captured by a single marker. We estimated cohort-specific associations between a covariance-adjusted biomarker distance and mortality; we also assessed whether a harmonized five-marker score gave comparable estimates across cohorts.
+
+\textbf{Methods and findings.} We analysed source-rebuilt China Health and Retirement Longitudinal Study (CHARLS) 2015 data (10,470 participants; 651 deaths) and pooled US National Health and Nutrition Examination Survey (NHANES) data (17,804 participants; 3,446 deaths). The cohort-specific scores used nine markers in CHARLS and six markers in NHANES. The secondary harmonized score used log total cholesterol, log HDL cholesterol, systolic and diastolic blood pressure, and body mass index. Age- and sex-adjusted Cox models estimated associations per 1-SD higher distance; NHANES baseline hazards were stratified by survey wave. In CHARLS, the nine-marker distance was associated with all-cause mortality (hazard ratio [HR] 1.060, 95\% confidence interval [CI] 1.014--1.107; P = 0.010). In NHANES, the six-marker distance was associated with all-cause mortality (HR 1.095, 95\% CI 1.055--1.138; P = 2.6e-6). The harmonized score was not statistically precise in CHARLS (HR 1.040, 95\% CI 0.987--1.095; P = 0.143) but was associated with mortality in NHANES (HR 1.134, 95\% CI 1.088--1.182; P = 2.8e-9); the two estimates were heterogeneous. CHARLS follow-up files record the interview at which death was reported rather than an exact death date, so CHARLS event times are upper bounds.
+
+\textbf{Conclusions.} These exploratory results describe cohort-specific associations and do not establish a transportable common score, clinical prediction performance, or causal effect. Consistent biomarker measurement, exact outcome timing, and external replication are needed.
+
+\section*{Introduction}
+Cardiovascular outcomes arise from correlated metabolic, inflammatory, adiposity, and haemodynamic processes. A single laboratory value cannot describe this joint pattern. Routine laboratory and examination measures nevertheless allow cardiometabolic dysregulation to be examined in population cohorts \cite{roth2020gbd,ghafoury2025ckm}.
+
+Mahalanobis distance summarizes the distance between an individual's biomarker vector and a reference centroid while accounting for covariance among the component biomarkers \cite{mahalanobis1936distance,li2022mahalanobis}. It can therefore describe a multivariable biomarker pattern without assigning causality to a component. This construction has been used as an operational measure of physiological dysregulation \cite{mcewen1993allostatic,seeman1997allostatic,ledoit2004honey}.
+
+We estimated cohort-specific associations between covariance-adjusted cardiometabolic biomarker distance and mortality in Chinese and US population cohorts. We then performed a secondary, harmonized five-marker comparison to assess whether the estimates were comparable. This was an exploratory epidemiological analysis, not a validation of a clinical risk-prediction model.
+
+\section*{Methods}
+\subsection*{Study design and data sources}
+This retrospective cohort analysis used China Health and Retirement Longitudinal Study (CHARLS) 2015 data and pooled National Health and Nutrition Examination Survey (NHANES) cycles. CHARLS is a nationally representative longitudinal survey of Chinese adults aged 45 years and older \cite{zhao2014charls}; NHANES is a continuous survey of the non-institutionalized US civilian population \cite{zipf2013nhanes}. NHANES mortality through 31 December 2019 was linked through the National Death Index. The study followed STROBE guidance \cite{vandenbroucke2007strobe}.
+
+\subsection*{Ethics statement}
+This secondary analysis used publicly available, de-identified data. No new participant contact, intervention, or collection of identifiable data occurred. The Peking University Institutional Review Board approved the CHARLS main household survey (IRB00001052-11015) and biomarker collection (IRB00001052-11014). NHANES cycles were approved by the National Center for Health Statistics Research Ethics Review Board under the original study protocols. Participants provided written informed consent during original data collection.
+
+\subsection*{Study populations and outcome timing}
+CHARLS inclusion required age 45 years or older and participation in the 2015 blood collection. We rebuilt the analytic file from official 2015 Blood, Biomarker, Demographic Background, and Health Status and Functioning modules and linked it to 2018 and 2020 Sample Information files. We excluded baseline cardiovascular disease or cancer, estimated glomerular filtration rate below 15 mL/min/1.73 m\textsuperscript{2}, more than two missing core biomarkers, or no post-baseline follow-up interview. The resulting cohort contained 10,470 adults.
+
+The CHARLS follow-up files describe the recorded year and month as interview dates, not exact death dates. Follow-up therefore ran from baseline to the first interview that recorded death; for survivors, it ended at the last interview confirming survival. CHARLS event times are upper bounds. We report fixed 3-year, 5-year, and wave-only censoring results in S1 Appendix as sensitivity analyses.
+
+NHANES inclusion required age 45 years or older and eligibility for mortality linkage. We excluded baseline cardiovascular disease, cancer, or implausible anthropometric or blood-pressure values. The pooled six-marker cohort contained 17,804 adults. Fig 1 shows analytic flow and the supplementary analytic branches.
+
+\begin{figure}[!ht]
+\caption{Study flow from the analytic data files. The left branch shows the source-rebuilt CHARLS 2015 cohort, assembled from official blood, biomarker, demographic, health-status, and follow-up modules. The right branch shows the pooled NHANES six-marker cohort. Dashed branches are exploratory analyses reported only in S1 Appendix. Counts at each exclusion step reconcile with the final analytic cohorts.}
+\label{fig:flow}
+\end{figure}
+
+\begin{table}[!ht]
+\caption{Baseline characteristics of the cohort-specific primary analytic cohorts.}
+\label{tab:baseline}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+& CHARLS 2015 & NHANES pooled \\
+\midrule
+Participants, n & 10,470 & 17,804 \\
+All-cause deaths, n & 651 & 3,446 \\
+Cardiovascular deaths, n & -- & 1,010 \\
+Distance marker set & 9-marker & 6-marker \\
+Age, y & 60.0 [52.0--66.0] & 60.0 [51.0--69.0] \\
+Male, \% & 48 & 48 \\
+Body mass index, kg/m\textsuperscript{2} & 23.5 [21.3--26.0] & 28.2 [25.0--31.9] \\
+Systolic blood pressure, mmHg & 126.0 [114.0--140.3] & 128.0 [117.3--139.3] \\
+Diastolic blood pressure, mmHg & 74.7 [67.7--82.7] & 72.0 [66.0--78.7] \\
+Total cholesterol, mg/dL & 181.1 [159.5--205.0] & 202.0 [179.0--225.0] \\
+HDL cholesterol, mg/dL & 50.2 [43.2--57.9] & 52.0 [43.0--62.0] \\
+Median follow-up, y & 5.00 & 9.17 \\
+\bottomrule
+\end{tabular}
+\caption*{Values are median [interquartile range] or percentage. The CHARLS score used C-reactive protein, glucose, HbA1c, total cholesterol, HDL cholesterol, triglycerides, systolic and diastolic blood pressure, and body mass index. The NHANES score used total cholesterol, HDL cholesterol, creatinine, systolic and diastolic blood pressure, and body mass index. --, unavailable.}
+\end{table}
+
+\subsection*{Covariance-adjusted biomarker distance}
+For each participant, we calculated Mahalanobis distance, $\mathrm{DM}_i=\sqrt{(\mathbf{x}_i-\hat\mu)^\top\hat\Sigma^{-1}(\mathbf{x}_i-\hat\mu)}$, from a cohort- and marker-set-specific healthy-reference centroid and covariance matrix. We estimated $\hat\Sigma$ with Ledoit--Wolf shrinkage \cite{ledoit2004honey}. Healthy references were defined separately within each cohort among adults aged 45--55 years with body mass index 18.5--25 kg/m\textsuperscript{2}; NHANES references additionally required no diabetes, and CHARLS references required estimated glomerular filtration rate at least 60 mL/min/1.73 m\textsuperscript{2}. Scores were Z-standardized within cohort and marker set.
+
+The main cohort-specific analyses reported here used a nine-marker CHARLS score and a six-marker NHANES score. The secondary harmonized comparison used log total cholesterol, log HDL cholesterol, systolic and diastolic blood pressure, and body mass index, with complete cases in both cohorts. Additional marker-set, subgroup, functional-form, and discrimination analyses are explicitly exploratory and are confined to S1 Appendix.
+
+\subsection*{Statistical analysis}
+We used Cox proportional-hazards models to estimate HRs per 1-SD higher distance \cite{cox1972regression}. Models adjusted for age and sex. NHANES baseline hazards were stratified by survey wave. For the common-five NHANES comparison, sensitivity models adjusted for education and smoking and separately used supplied sampling weights with masked-design variables. We did not pool the two cohorts; a two-independent-cohort log-HR difference test assessed heterogeneity. Proportional-hazards assumptions were evaluated with Schoenfeld residuals \cite{grambsch1994schoenfeld}. Analyses used Python 3.12 with lifelines 0.30.3 and scikit-learn.
+
+\section*{Results}
+\subsection*{Cohort-specific associations}
+In source-rebuilt CHARLS, the nine-marker distance was associated with all-cause mortality (10,470 participants; 651 deaths; HR 1.060, 95\% CI 1.014--1.107; P = 0.010). In pooled NHANES, the six-marker distance was associated with all-cause mortality (17,804 participants; 3,446 deaths; HR 1.095, 95\% CI 1.055--1.138; P = 2.6e-6) and cardiovascular mortality (HR 1.230, 95\% CI 1.149--1.317; P = 2.4e-9) (Table 2).
+
+\begin{table}[!ht]
+\caption{Associations of a 1-SD higher covariance-adjusted biomarker distance with mortality.}
+\label{tab:associations}
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+Analysis & Outcome & Participants & Deaths & HR (95\% CI); P \\
+\midrule
+CHARLS 9-marker & All-cause & 10,470 & 651 & 1.060 (1.014--1.107); 0.010 \\
+NHANES 6-marker & All-cause & 17,804 & 3,446 & 1.095 (1.055--1.138); 2.6e-6 \\
+NHANES 6-marker & Cardiovascular & 17,804 & 1,010 & 1.230 (1.149--1.317); 2.4e-9 \\
+CHARLS common-five & All-cause & 10,307 & 622 & 1.040 (0.987--1.095); 0.143 \\
+NHANES common-five & All-cause & 15,339 & 2,648 & 1.134 (1.088--1.182); 2.8e-9 \\
+\bottomrule
+\end{tabular}
+\caption*{All models adjusted for age and sex; NHANES baseline hazards were stratified by survey wave. Common-five scores used log total cholesterol, log HDL cholesterol, systolic and diastolic blood pressure, and body mass index. The CHARLS recorded death time is the follow-up interview at which death was recorded and is therefore an upper bound.}
+\end{table}
+
+\subsection*{Secondary harmonized comparison}
+The common-five estimate was not statistically precise in CHARLS (HR 1.040, 95\% CI 0.987--1.095; P = 0.143) but was associated with all-cause mortality in NHANES (HR 1.134, 95\% CI 1.088--1.182; P = 2.8e-9). The formal difference between the two log-HR estimates was P = 0.0108. The NHANES masked-design sensitivity was HR 1.193 (95\% CI 1.131--1.258; P = 1.4e-9), while the CHARLS fixed-censoring sensitivity estimates remained close to the primary estimate (S1 Appendix). Fig 2 presents the non-pooled comparison.
+
+\begin{figure}[!ht]
+\caption{Harmonized common-five-marker distance and all-cause mortality. Scores used log total cholesterol, log HDL cholesterol, systolic and diastolic blood pressure, and body mass index. CHARLS estimates use the source-rebuilt cohort and interview-recorded event times, which are upper bounds. A pooled estimate is not displayed because the cohort estimates were heterogeneous ($I^2=85\%$).}
+\label{fig:commonfive}
+\end{figure}
+
+\section*{Discussion}
+This exploratory analysis found cohort-specific associations of covariance-adjusted cardiometabolic biomarker distance with mortality: a nine-marker association in CHARLS and a six-marker association in NHANES. These analyses use different marker sets, reference distributions, follow-up structures, and outcome information, so they are not replications of the same estimand.
+
+The secondary common-five comparison does not support a claim of a transportable common-score association. The CHARLS estimate was not statistically precise and the cohort estimates were formally heterogeneous. The design-based NHANES sensitivity strengthens the internal robustness of that NHANES estimate, but does not resolve the difference between cohorts.
+
+The CHARLS follow-up modules do not provide exact death dates. Treating the interview that recorded death as the event time makes the event time an upper bound and limits time-to-event interpretation. Fixed-censoring results were similar, but they do not replace an interval-censored or exact-date analysis. The association estimates may also be affected by residual confounding, cohort-specific reference definitions, and measurement differences. Cardiovascular mortality was available only in NHANES and was not assessed with a formal competing-risk model.
+
+Additional high-distance subgroup contrasts, marker-set sweeps, functional-form comparisons, and discrimination metrics are reported as hypothesis-generating analyses in S1 Appendix. They do not establish risk reclassification, superiority over validated risk tools, or a clinical threshold.
+
+\section*{Conclusions}
+Covariance-adjusted cardiometabolic biomarker distance was associated with mortality within each cohort-specific primary analysis. The harmonized cross-cohort comparison was heterogeneous and was not statistically precise in CHARLS. The findings are exploratory and require external replication with consistent biomarker measurement and exact outcome timing before clinical interpretation.
+
+\section*{Data availability}
+Author-generated analysis code, figure-generation source files, and nonparticipant-level reproducibility materials are available at \url{https://github.com/CHI9-SATR/code_archive_NMCD}. The repository does not include participant-level CHARLS, NHANES, or linked mortality data. CHARLS 2015 data are available from the CHARLS project at Peking University (\url{https://charls.pku.edu.cn/}). NHANES data are available from the National Center for Health Statistics (\url{https://wwwn.cdc.gov/nchs/nhanes/}); linked mortality files are available through the NCHS Data Linkage Program. The authors should verify public repository access and create a versioned archive before submission.
+
+\section*{Supporting information}
+\paragraph*{S1 Appendix.}\label{S1_Appendix}
+\textbf{Exploratory and sensitivity analyses.} This PDF contains fixed-censoring, expanded-adjustment, design, subgroup, functional-form, discrimination, and STROBE materials. These analyses were not used to support the main conclusions.
+
+\paragraph*{S1 Fig.}\label{S1_Fig}
+\textbf{Kaplan--Meier estimates by risk-group classification in pooled NHANES.} The figure accompanies S1 Appendix and is exploratory.
+
+\section*{Acknowledgments}
+We thank the CHARLS team at Peking University and the National Center for Health Statistics for providing the data resources and mortality linkage documentation.
+
+\nolinenumbers
+\bibliography{references_verified}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{calc}
+\definecolor{ink}{HTML}{2F3440}
+\definecolor{blue}{HTML}{4776A6}
+\definecolor{lilac}{HTML}{8572A8}
+\definecolor{pink}{HTML}{BD5E7D}
+\definecolor{mint}{HTML}{579A78}
+\definecolor{grid}{HTML}{9FA5AE}
+\begin{document}
+\begin{tikzpicture}[font=\small, every node/.style={text=ink}]
+\node[font=\bfseries\large] at (7.0,9.25) {Harmonized five-marker network distance and all-cause mortality};
+\node[font=\scriptsize] at (7.0,8.85) {Source-rebuilt CHARLS; complete-case analyses; age/sex adjusted (NHANES stratified by survey wave)};
+% A standard forest-plot reference line is continuous from the null value to
+% the x-axis. Interpretation is kept in the manuscript caption, not the plot.
+\draw[gray!35, line width=.7pt] (4.85,4.0)--(4.85,8.35);
+\node[font=\scriptsize, anchor=south] at (4.85,8.35) {HR = 1};
+\foreach \x/\lab in {2.2/0.7,4.85/1.0,7.5/1.4,10.15/2.0} {\draw[gray!35] (\x,3.8)--(\x,4.0); \node[font=\scriptsize,anchor=north] at (\x,3.6) {\lab};}
+\draw[gray!50] (2.2,4.0)--(10.15,4.0);
+\newcommand{\xmap}[1]{2.2 + 6.65*ln(#1/0.7)/ln(2.0/0.7)}
+\newcommand{\frow}[7]{%
+  \pgfmathsetmacro{\xa}{\xmap{#4}}\pgfmathsetmacro{\xb}{\xmap{#5}}\pgfmathsetmacro{\xc}{\xmap{#6}}
+  \node[anchor=east, align=right, text width=4.9cm] at (1.95,#1) {\textbf{#2}\\{\scriptsize #3}};
+  \draw[line width=1.4pt, #7] (\xa,#1)--(\xc,#1); \fill[#7] (\xb,#1) circle (2.2pt);
+}
+\frow{8.1}{CHARLS common-five}{Source-rebuilt; N / deaths: 10,307 / 622}{0.987}{1.040}{1.095}{blue}
+\node[anchor=west,font=\scriptsize] at (10.35,8.1) {1.040 (0.987--1.095); P=0.143};
+\frow{6.9}{CHARLS sensitivity}{+ education, smoking, alcohol;\\N / deaths: 3,623 / 339}{0.962}{1.040}{1.123}{mint}
+\node[anchor=west,font=\scriptsize] at (10.35,6.9) {1.040 (0.962--1.123); P=0.324};
+\frow{5.7}{NHANES common-five}{N / deaths: 15,339 / 2,648}{1.088}{1.134}{1.182}{blue}
+\node[anchor=west,font=\scriptsize] at (10.35,5.7) {1.134 (1.088--1.182); P=2.8e-9};
+\frow{4.5}{NHANES sensitivity}{Covariates: education and smoking;\\N / deaths: 15,323 / 2,643}{1.101}{1.148}{1.197}{mint}
+\node[anchor=west,font=\scriptsize] at (10.35,4.5) {1.148 (1.101--1.197); P=8.2e-11};
+% Explanatory notes are intentionally omitted here: the complete information is
+% supplied in the Figure 2 manuscript caption, preserving an uncluttered axis.
+\end{tikzpicture}
+\end{document}

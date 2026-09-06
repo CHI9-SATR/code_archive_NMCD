@@ -1,0 +1,99 @@
+{
+  "analysis_id": "nhanes_cycle_IJ_full6_expanded_adjustment",
+  "source": "data\\crp_cohort_raw.csv",
+  "cohort_n_before_bmi_bp_requirement": 6030,
+  "cohort_n_after_bmi_bp_requirement": 5761,
+  "complete_marker_cohort_n_before_low_proxy_contrast": 5758,
+  "notes": [
+    "Exploratory all-cause mortality analysis only; high-DM subgroup events are sparse.",
+    "Race/ethnicity and education are categorical complete-case covariates.",
+    "Education codes 7 (refused) and 9 (unknown) were excluded.",
+    "Score components were not included as covariates.",
+    "Baseline CVD and cancer flags are structurally zero after the pre-existing exclusions and were therefore not fit as covariates.",
+    "No design-based survey variance estimation was attempted because the dataset lacks survey strata and PSU variables."
+  ],
+  "results": [
+    {
+      "label": "Reproduction: age and sex",
+      "n": 1987,
+      "deaths": 27,
+      "high_dm_n": 261,
+      "high_dm_deaths": 11,
+      "low_dm_n": 1726,
+      "low_dm_deaths": 16,
+      "hr": 4.205,
+      "ci_low": 1.934,
+      "ci_high": 9.141,
+      "p": 0.0002888598549651592,
+      "ph_test_high_dm_p_rank": 0.9260902314983394,
+      "covariates": [
+        "age",
+        "male"
+      ],
+      "stratified_by_cycle": false
+    },
+    {
+      "label": "Expanded adjustment: age, sex, race/ethnicity, education",
+      "n": 1985,
+      "deaths": 27,
+      "high_dm_n": 261,
+      "high_dm_deaths": 11,
+      "low_dm_n": 1724,
+      "low_dm_deaths": 16,
+      "hr": 4.204,
+      "ci_low": 1.925,
+      "ci_high": 9.181,
+      "p": 0.0003135902498941485,
+      "ph_test_high_dm_p_rank": 0.8965573181830929,
+      "covariates": [
+        "age",
+        "male",
+        "RIDRETH1",
+        "DMDEDUC2"
+      ],
+      "stratified_by_cycle": false
+    },
+    {
+      "label": "Expanded adjustment, stratified by cycle",
+      "n": 1985,
+      "deaths": 27,
+      "high_dm_n": 261,
+      "high_dm_deaths": 11,
+      "low_dm_n": 1724,
+      "low_dm_deaths": 16,
+      "hr": 4.211,
+      "ci_low": 1.926,
+      "ci_high": 9.207,
+      "p": 0.0003153733313514796,
+      "ph_test_high_dm_p_rank": 0.20901031019107943,
+      "covariates": [
+        "age",
+        "male",
+        "RIDRETH1",
+        "DMDEDUC2"
+      ],
+      "stratified_by_cycle": true
+    },
+    {
+      "label": "Complete-marker score: no biomarker median imputation",
+      "n": 1985,
+      "deaths": 27,
+      "high_dm_n": 261,
+      "high_dm_deaths": 11,
+      "low_dm_n": 1724,
+      "low_dm_deaths": 16,
+      "hr": 4.204,
+      "ci_low": 1.925,
+      "ci_high": 9.181,
+      "p": 0.0003135902498941485,
+      "ph_test_high_dm_p_rank": 0.8965573181830929,
+      "covariates": [
+        "age",
+        "male",
+        "RIDRETH1",
+        "DMDEDUC2"
+      ],
+      "stratified_by_cycle": false
+    }
+  ]
+}

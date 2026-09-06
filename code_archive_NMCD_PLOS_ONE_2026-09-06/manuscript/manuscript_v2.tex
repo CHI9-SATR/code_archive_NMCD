@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,multirow,hyperref,setspace,amsmath,amsfonts}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,doi=true,url=true,isbn=false,eprint=false,maxbibnames=99]{biblatex}
+\addbibresource{references_verified.bib}
+% Force DOI rendering as clickable hyperlinks
+\AtBeginDocument{%
+  \DeclareFieldFormat{doi}{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}%
+  \renewbibmacro*{doi+url}{%
+    \iffieldundef{doi}{}{\printfield[doi]{doi}}%
+  }%
+}
+\usepackage{caption,subcaption,enumitem}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small Cardiometabolic Biomarker Distance and Mortality}
+\setlength{\headheight}{14pt}
+\setlength{\bibitemsep}{2pt}
+
+\title{\textbf{Cardiometabolic biomarker network distance and mortality in Chinese and US population cohorts}}
+
+\author{
+Qingsong Gong$^{1}$, Yuzhi Fan$^{1}$, Sixuan Shao$^{1}$, Xiaohan Li$^{1}$, Yajing Du$^{1}$, Qingping Guo$^{2,*}$\\
+\\
+$^{1}$Changzhi Medical College, Changzhi, Shanxi, China\\
+$^{2}$Heji Hospital Affiliated to Changzhi Medical College, Changzhi, Shanxi, China\\
+\\
+$^{*}$Corresponding author: kuijing198ffw@163.com\\
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\subsection*{Background and aims}
+Multivariate cardiometabolic dysregulation may not be captured by single biomarkers. We examined whether Mahalanobis distance (DM) across routinely measured cardiometabolic biomarkers was associated with subsequent mortality in Chinese and US population cohorts.
+
+\subsection*{Methods and results}
+We analysed source-rebuilt China Health and Retirement Longitudinal Study (CHARLS) 2015 data (N = 10,470; 651 deaths). Pooled US National Health and Nutrition Examination Survey (NHANES) cycles included 17,804 participants, 3,446 all-cause deaths, and 1,010 cardiovascular deaths. A cross-cohort analysis used five shared markers and age/sex-adjusted Cox models; NHANES baseline hazards were stratified by wave. A sensitivity used official multicycle MEC weights and masked design variables. In CHARLS, 9-marker DM was associated with all-cause mortality (per 1-SD HR 1.060, 95\% CI 1.014--1.107; P = 0.010). The common-five estimate was imprecise in CHARLS (N = 10,307; 622 deaths; HR 1.040, 0.987--1.095; P = 0.143), but associated in NHANES (HR 1.134, 1.088--1.182; P = 2.8e-9); the masked-design sensitivity gave HR 1.193 (1.131--1.258; P = 1.4e-9).
+
+\subsection*{Conclusions}
+The source-rebuilt CHARLS 9-marker association and the NHANES common-five association support an epidemiologic signal, but the harmonized common-five association was not statistically precise in CHARLS. The exploratory subgroup result does not establish clinical prediction or risk reclassification. Replication with consistent marker measurement and cardiovascular outcomes is needed.
+
+\subsection*{Keywords}
+Cardiometabolic health; biomarker patterns; Mahalanobis distance; all-cause mortality; cardiovascular epidemiology; CHARLS; NHANES
+\end{abstract}
+
+\onehalfspacing
+
+% ============================================================
+\section{Background}
+% ============================================================
+
+Cardiovascular outcomes arise from correlated metabolic, inflammatory, adiposity and haemodynamic processes rather than from one biomarker in isolation. Routine laboratory and examination measures therefore offer a practical window on cardiometabolic dysregulation in population cohorts. Yet an abnormal pattern may be distributed across several measurements, so single-marker analyses and simple thresholds can miss the structure of the joint phenotype \cite{roth2020gbd,ghafoury2025ckm}.
+
+Several composite indices integrate cardiometabolic information, including the C-reactive protein--triglyceride--glucose index (CTI) \cite{tang2024cti}, the C-reactive protein--albumin--lymphocyte (CALLY) index \cite{chen2026cally,han2025callycvd}, the remnant cholesterol inflammatory index (RCII) \cite{wang2025rcii}, and the cholesterol--HDL--glucose (CHG) index \cite{wei2025chg}. These constructs reflect interest in the metabolic and inflammatory clustering of cardiovascular risk \cite{sabbatinelli2024inflammaging}, but most use fixed linear or product-term formulae and do not model covariance among their components \cite{bashan2012network}.
+
+The allostatic-load framework proposes that chronic exposures and disease can shift several physiological systems jointly away from homeostasis \cite{mcewen1993allostatic,seeman1997allostatic,sterling1988allostasis}. A Mahalanobis distance operationalizes this concept as the distance between an individual's biomarker vector and a healthy-reference centroid while accounting for covariance \cite{mahalanobis1936distance,li2022mahalanobis}. Thus, it summarizes the configuration of a cardiometabolic biomarker profile rather than labelling one component as causal. The DISCO (Distance of Covariance) framework extended this distance-based approach to multi-omics data \cite{hao2025disco}.
+
+We therefore evaluated three questions: whether a routine cardiometabolic biomarker distance was associated with mortality within two population cohorts; whether the association was similar when the same five markers were available in both cohorts; and whether exploratory associations differed as the marker set broadened to include inflammatory, haemodynamic and adiposity measures. A subgroup contrast within operational low-proxy-risk strata was explicitly exploratory. No analysis was designed to validate a clinical risk-prediction model or a nutrition intervention.
+
+% ============================================================
+\section{Methods}
+% ============================================================
+
+\subsection{Study design and data sources}
+
+This binational cohort study used CHARLS 2015 for association analyses and pooled NHANES cycles for association and exploratory subgroup analyses. The NHANES CRP-inclusive pooled cohort comprises three cycle groups in which a high-sensitivity CRP measurement exists in public-use files: 1999--2000 (N = 2,304), 2015--2016 cycle I (N = 2,967), and 2017--2018 cycle J (N = 3,063). To address sparse events in the original two-cycle multi-system analysis, we merged the official public-use 1999--2000 Body Measures and Blood Pressure files with the pre-existing CRP cohort. Measured BMI and blood pressure were then available in all three cycles, yielding a post hoc extended full6 cohort of 7,969 participants. We report laboratory-only subgroup contrasts in the pooled CRP cohort and the extended full multi-system contrast separately as exploratory analyses. The study followed STROBE guidance \cite{vandenbroucke2007strobe}.
+
+CHARLS is a nationally representative longitudinal survey of Chinese adults aged 45 and older \cite{zhao2014charls}. We used the 2015 wave (Wave 3) as baseline because it was the earliest wave in which blood biomarkers were collected together with identifiers linkable to death tracking via the Sample Information file; the 2011 baseline could not be linked to mortality because participant identifiers changed between waves. NHANES is a continuous cross-sectional survey of the non-institutionalized US civilian population conducted in 2-year cycles \cite{zipf2013nhanes}; mortality through December 31, 2019, was linked via the National Death Index (NDI).
+
+\subsection{Ethics and consent}
+This secondary analysis used publicly available, de-identified CHARLS and NHANES data. No new participant contact, intervention, or collection of identifiable data occurred; therefore, no additional informed consent was required. The CHARLS main household survey, including anthropometry, was approved by the Peking University Institutional Review Board (IRB00001052-11015), and the CHARLS biomarker collection was approved under IRB00001052-11014. NHANES 1999--2000 was approved under NCHS protocol No.~98-12; NHANES 2015--2016 under No.~2011-17; and NHANES 2017--2018 under No.~2018-01 (with continuation of No.~2011-17 through 26 October 2017) \url{https://www.cdc.gov/nchs/nhanes/about/erb.html}. Participants provided written informed consent at original data collection.
+
+\subsection{Study population}
+
+CHARLS inclusion required age $\geq$45 years and participation in the 2015 blood collection. We rebuilt the CHARLS analytic file directly from official 2015 Blood, Biomarker, Demographic Background and Health Status and Functioning modules, linked to 2018 and 2020 Sample Information files. Baseline CVD was defined from previous or newly reported 2015 heart disease or stroke, and cancer from previous or newly reported 2015 cancer. We excluded baseline CVD/cancer, eGFR $<$15 mL/min/1.73 m\textsuperscript{2} (2009 CKD-EPI creatinine equation), more than two missing core biomarkers, or no post-baseline follow-up interview, leaving 10,470 adults. The official follow-up files label \texttt{iyear}/\texttt{imonth} as interview dates, not death dates. The primary duration was therefore the individual interval from baseline interview to the first follow-up interview at which death was recorded or, for non-deaths, the last interview at which survival was confirmed; death times are upper bounds. Fixed 3/5-year and wave-only censoring conventions were sensitivity analyses. NHANES inclusion required age $\geq$45 years and eligibility for mortality linkage, excluding baseline CVD, cancer, and implausible anthropometric or blood-pressure values, leaving 17,804 adults for the 6-marker pooled analysis. The CRP-inclusive pool required a measured CRP and identical exclusions, leaving 8,334 adults. The extended full6 subset further required measured BMI and blood pressure in 1999--2000 (N = 2,208), cycle I (N = 2,878), and cycle J (N = 2,883), giving 7,969 adults (1,451 all-cause and 459 cardiovascular deaths; Table 1, Figure 1).
+
+\subsection{Network distance construction}
+
+The network dysregulation score (DM) was computed as the Mahalanobis distance of each participant's biomarker vector from a healthy reference centroid:
+$\text{DM}_i = \sqrt{(\mathbf{x}_i - \hat\mu)^\top \hat\Sigma^{-1} (\mathbf{x}_i - \hat\mu)}$.
+To avoid the well-known instability of inverting a high-condition-number empirical covariance in small reference samples, we estimated $\hat\Sigma$ with Ledoit--Wolf shrinkage \cite{ledoit2004honey}. Because correlated markers (e.g., total cholesterol and LDL) inflate distance along minority directions, we de-collineared sets so that no two markers entered with correlation above a practical threshold (we retained log-TC and dropped LDL; total and HDL cholesterol were retained as biologically distinct axes). Healthy references were defined per cohort among adults aged 45--55 years with BMI 18.5--25 kg/m\textsuperscript{2}; NHANES references additionally required no diabetes, and CHARLS references eGFR $\geq$60 mL/min/1.73 m\textsuperscript{2}. Missing markers were imputed with cohort medians (fewer than three per participant). DM was Z-standardized within each cohort/set.
+
+Marker sets were: CHARLS 9-marker (CRP, glucose, HbA1c, TC, HDL, TG, SBP, DBP, BMI); NHANES pooled 6-marker (TC, HDL, creatinine, SBP, DBP, BMI); pooled lab-only (CRP, TC, HDL) and its no-CRP counterpart (TC, HDL); and three-cycle multi-system full6 (CRP, TC, HDL, SBP, DBP, BMI). To test cross-cohort comparability directly, we also recomputed a complete-case common five-marker score (log-TC, log-HDL, SBP, DBP and BMI) in each cohort. Its healthy reference was restricted in both cohorts to participants aged 45--55 years, BMI 18.5--$<$25 kg/m\textsuperscript{2}, and glucose $<$126 mg/dL; NHANES used separate reference centroids and covariance matrices by survey wave. The original cycle I/J full8 (adding creatinine and glucose) and full6-no-CRP analyses are retained as two-cycle sensitivities.
+
+\subsection{Exploratory subgroup definition}
+
+For the NHANES pooled 6-marker and extended full6 analyses, the operational low-risk proxy was age $<$65 years, systolic blood pressure $<$140 mmHg, and TC/HDL ratio below the sample-specific 80th percentile. For the laboratory-only CRP-inclusive analysis, high proxy risk was instead defined by age $\geq$65 years, TC/HDL ratio at or above the 80th percentile, or CRP $\geq$3 mg/L. For source-rebuilt CHARLS, low proxy risk required age $<$65 years, SBP $<$140 mmHg, and no source-defined hypertension or diabetes. These cohort-specific definitions are operational subgroup criteria, not calculated or validated clinical risk scores. High network distance was defined as upper tertile (67th percentile) of DM within the cohort/set. The high-DM subgroup comprised low-proxy-risk participants with high DM; the low-DM reference comprised low-proxy-risk participants with low DM.
+
+\subsection{Statistical analysis}
+
+Cox proportional-hazards models \cite{cox1972regression} estimated HRs for all-cause (and, where available, cardiovascular) mortality per 1-SD increase in DM and comparing the high-DM with low-DM subgroup within the low-proxy-risk stratum. For the common five-marker analysis, both cohorts used age/sex-adjusted models and NHANES baseline hazards were stratified by survey wave; a complete-case NHANES sensitivity model additionally included categorical education and smoking. We also re-fit the NHANES common-five model using supplied sampling weights and robust (sandwich) variance. For the primary NHANES component (2001--2016; cycles B--I), we additionally linked official public DEMO files by \texttt{SEQN}; we divided \texttt{WTMEC2YR} by eight, used \texttt{SDMVPSU} nested within \texttt{SDMVSTRA}, and estimated variance by Taylor linearization of weighted Breslow Cox score contributions with t inference using masked-design degrees of freedom. All sampled public design units from cycles B--I were retained for subpopulation variance estimation. This official masked-design sensitivity was restricted to the common-five primary component. We did not apply the same construction to the exploratory three-cycle full6 extension because its 1999--2000 cycle requires a different official multicycle-weight construction. The CHARLS expanded-covariate sensitivity additionally adjusted for grouped education, smoking, and alcohol; score components were not entered as covariates. To assess selection caused by missing covariates, we repeated this CHARLS model among all score-complete participants with explicit missing categories for education, smoking and alcohol. Cohort estimates were not pooled at participant level; a two-study DerSimonian--Laird synthesis was descriptive only, and a two-independent-cohort log-HR difference test quantified heterogeneity. Restricting to at least 5 high-DM-subgroup events, we quantified per-SD associations and exploratory subgroup HRs by marker set. The Benjamini--Hochberg procedure was applied across all nine displayed high-DM contrasts as a transparency sensitivity; their overlapping cohorts and marker sets preclude confirmatory interpretation. In the post hoc three-cycle full6 extension, we estimated the score with a separate healthy reference per cycle, stratified the Cox model by cycle, adjusted additionally for race/ethnicity, and assessed fragility using leave-one-exposed-event-out and participant-bootstrap analyses with fixed score labels. The education-adjusted model was reported only as a restricted complete-case sensitivity because education was unavailable for many 1999--2000 participants. Education codes denoting refused or unknown were treated as missing. Proportional-hazards assumptions were assessed with Schoenfeld residuals \cite{grambsch1994schoenfeld}; the source-rebuilt CHARLS common-five and 9-marker analyses met this diagnostic (rank-based P = 0.44 and 0.33, respectively). The primary high-DM contrast in the three-cycle full6 analysis met this diagnostic (rank-based P = 0.17), whereas its continuous per-SD association did not (P = 0.005) and is reported descriptively only. Supplementary analysis includes the NHANES Kaplan--Meier curve (eFigure S1). Because the base model is not a validated clinical risk score, C-index, continuous NRI, and IDI are exploratory descriptive metrics (Supplementary Table S2), not clinical reclassification performance. Analyses used Python 3.12 with lifelines (v0.30.3); Ledoit--Wolf shrinkage used scikit-learn. Exact P values, including scientific notation for very small values, are reported.
+
+% ============================================================
+\section{Results}
+% ============================================================
+
+\subsection{Primary association: per-1-SD network distance and mortality}
+
+In source-rebuilt CHARLS, the 9-marker DM was associated with all-cause mortality (N = 10,470; 651 deaths; age/sex-adjusted per-1-SD HR 1.060, 95\% CI 1.014--1.107; P = 0.010; Table 2). The harmonized common-five score was not statistically precise in CHARLS (N = 10,307; 622 deaths; HR 1.040, 0.987--1.095; P = 0.143) but was associated with mortality in NHANES (N = 15,339; 2,648 deaths; HR 1.134, 1.088--1.182; P = 2.8e-9; Figure 2). The CHARLS expanded-covariate complete-case sensitivity (N = 3,623; 339 deaths) gave HR 1.040 (0.962--1.123; P = 0.324); when all score-complete participants were retained through explicit missing covariate categories, the HR was 1.038 (0.986--1.093; P = 0.155). The analogous NHANES education/smoking model gave HR 1.148 (1.101--1.197; P = 8.2e-11), and the sampling-weighted robust-variance sensitivity gave HR 1.193 (1.129--1.260; P = 2.8e-10). After linkage to official masked design variables, the Taylor-linearized common-five sensitivity gave HR 1.193 (1.131--1.258; P = 1.4e-9; 120 strata, 244 PSUs, design df = 124). The agreement of the two weighted estimates supports the stability of the NHANES primary association, but not its transportability to CHARLS. The formal CHARLS--NHANES log-HR difference was P = 0.0108 for the manuscript primary model and P = 0.00037 for the sampling-weighted robust sensitivity. Fixed 3/5-year and wave-only CHARLS sensitivities yielded common-five HRs of 1.048 (0.999--1.099; P = 0.055) and 1.043 (0.994--1.095; P = 0.088), respectively; the corresponding 9-marker estimates were 1.059 (1.014--1.105; P = 0.0096) and 1.060 (1.015--1.107; P = 0.0087). The two-study random-effects summary for the primary interview-dated common-five score was HR 1.087 (0.999--1.184), with substantial heterogeneity ($I^2$ = 85\%); it is descriptive and no pooled estimate is displayed. In the broader cohort-specific score sets, the NHANES pooled per-1-SD HR for cardiovascular death was 1.230 (1.149--1.317; P = 2.4e-9).
+
+\subsection{Exploratory subgroup contrast in the pooled lab-only CRP cohort}
+
+Among 8,334 adults with CRP, TC, and HDL, the high-DM subgroup within the low-proxy-risk stratum had an all-cause mortality HR of 1.485 (1.126--1.958; P = 0.005) relative to the corresponding low-DM group. Excluding CRP from the distance (TC+HDL only) yielded HR 1.588 (1.208--2.087; P = 9.1e-4), suggesting that this exploratory association was not dependent on CRP measurement in this dataset. Across all nine displayed high-DM contrasts, the corresponding Benjamini--Hochberg FDR q values were 0.0066 and 0.0020, respectively; these corrections do not remove the post hoc and overlapping nature of the analysis.
+
+\subsection{Exploratory full multi-system subgroup contrast (three-cycle extension)}
+
+After merging official 1999--2000 BMI and blood-pressure data, the three-cycle full6 cohort comprised 7,969 participants, 1,451 all-cause deaths and 459 cardiovascular deaths. Within the low-proxy-risk stratum, the high-DM group included 308 participants and 28 deaths, compared with 2,381 participants and 139 deaths in the low-DM group. The age/sex-adjusted Cox HR was 2.09 (1.38--3.15; P = 0.0004), and the cycle-stratified estimate was 2.08 (1.38--3.14; P = 0.0005). With additional adjustment for race/ethnicity, the cycle-stratified HR was 2.05 (1.34--3.11; P = 0.0008). Removing each exposed-group death in turn gave HRs from 2.00 to 2.06; a 200-draw participant bootstrap gave a median HR of 2.01 (percentile interval 1.32--2.91). The corresponding continuous per-SD association is shown descriptively in Table 2 because its proportional-hazards diagnostic was positive (rank-based P = 0.005). The original I/J marker-set sweep is retained as a two-cycle sensitivity (Table 3, Figure 3). These post hoc exploratory results should not be interpreted as validated clinical subgroup reclassification.
+
+\subsection{Sensitivity, discrimination, and null findings}
+
+The source-defined CHARLS low-proxy-risk/high-DM contrast included 945 participants and 22 deaths, compared with 2,325 participants and 44 deaths in the low-DM reference group (HR 1.49, 0.89--2.49; P = 0.132); it is not statistically precise. The raw-source reconstruction also showed that the legacy prepared CHARLS file had zero-filled baseline CVD and cancer flags. The source-defined exclusions therefore changed the estimand and attenuated the common-five estimate. These findings, together with the small exploratory C-index changes in the original primary cohorts, argue against claims of established incremental prediction.
+
+
+\subsection{CRP-exclusion sensitivity}
+
+In both the pooled lab-only cohort and the two-cycle multi-system sensitivity analysis, excluding CRP did not remove the observed subgroup association (1.588 vs.\ 1.485 pooled; 3.85 vs.\ 4.21 multi-system). This sensitivity analysis does not establish that CRP is clinically unnecessary, but suggests that the association was not driven solely by CRP in the available data.
+
+\subsection{Functional-form sensitivity: covariance shape versus linear composites}
+
+We compared the covariance-formed distance with a linear combination of the same markers and with published scripted composites in the NHANES sensitivity layers (Supplementary Table S3). In the CRP-inclusive pool and the two-cycle I/J full6 sensitivity layer, the high-DM subgroup HR was numerically higher for DM than for the same-marker mean-z index. These functional-form comparisons are exploratory and do not establish superiority over validated clinical risk tools. The legacy CHARLS functional-form comparison was not retained after source reconstruction.
+
+% ============================================================
+\section{Discussion}
+% ============================================================
+
+In this binational cohort analysis, a source-rebuilt CHARLS 9-marker cardiometabolic distance and a harmonized common-five distance in NHANES were associated with mortality. The corresponding common-five CHARLS estimate was imprecise under both complete-case and missing-category covariate handling. Moreover, the formal difference between CHARLS and NHANES common-five effects was statistically evident, including after sampling weighting in NHANES. The results therefore describe cohort-specific epidemiologic associations rather than validating a clinical prediction or treatment-selection tool.
+
+In the CRP-inclusive NHANES cohort, the upper-tertile DM group within an operational low-proxy-risk stratum had higher all-cause mortality than the lower-tertile group. Adding blood pressure and BMI produced a larger estimate in the original two-cycle sensitivity, but this was based on 11 upper-tertile deaths; the transparent three-cycle extension increased that number to 28. These analyses are compatible with the hypothesis that a multivariable departure from a healthy cardiometabolic pattern may be informative, but remain too uncertain for a quantitative clinical claim.
+
+The CRP-exclusion and functional-form analyses clarify the limits of the signal. Excluding CRP did not remove the observed association in the available NHANES data, but does not demonstrate that CRP is clinically unnecessary. Comparisons with mean-z, CTI, and CHG indices were exploratory and were not benchmarks against validated cardiovascular risk models. The imprecise source-rebuilt CHARLS subgroup contrast and the small exploratory C-index changes further argue against claims of incremental prediction. Future work should use consistent marker measurement, dietary or metabolic exposure data where relevant, established risk scores, and cardiovascular outcomes.
+
+\subsection{Limitations}
+
+The full multi-system analysis was extended post hoc to three NHANES cycles (N = 7,969, 28 high-DM-subgroup deaths), which improves precision relative to the original two-cycle estimate but remains exploratory and requires external replication before quantitative clinical claims. Follow-up differs substantially across cycles, and the education-adjusted complete-case sensitivity retained only 10 high-DM deaths. In CHARLS, source-defined CVD/cancer exclusions and disease flags altered the legacy analytic cohort; the source reconstruction is reproducible, but exact death dates are not available in the supplied follow-up modules. The primary event time is therefore the upper-bound time at the follow-up interview that recorded death; fixed 3/5-year and wave-only conventions were sensitivity analyses. The common-five CHARLS result was not statistically precise under any convention, including explicit missing-category adjustment, and the fully adjusted complete-case sample was modest (3,623 participants; 339 deaths). Although the common-five analysis harmonized score components, reference centroids and covariance matrices remained cohort-specific and the two cohort estimates were formally heterogeneous. Proxy definitions, marker availability, and follow-up differed across cohorts; no analysis used a consistent validated cardiovascular risk score. Residual confounding cannot be excluded. Cardiovascular mortality was analysed without a formal competing-risk model; a subdistribution-hazards approach \cite{fine1999competing} could provide complementary estimates in future work. Official masked PSU/strata data enabled a Taylor-linearized design sensitivity for the 2001--2016 NHANES common-five primary component, but not for the exploratory three-cycle full6 extension because its 1999--2000 contribution requires a different multicycle weight construction. Thus, the full6 high-DM contrast remains non-design-based and exploratory.
+
+% ============================================================
+\section{Conclusions}
+% ============================================================
+
+A source-rebuilt 9-marker CHARLS score and a harmonized five-marker NHANES score were associated with mortality. The harmonized five-marker estimate was not statistically precise in source-rebuilt CHARLS, so the analysis does not establish a transportable common-score effect. The subgroup analyses, including the post hoc three-cycle full6 extension, require external replication before clinical or prevention-oriented use can be considered.
+
+\newpage
+% ============================================================
+% TABLES
+% ============================================================
+
+\section*{Tables}
+
+\begin{table}[ht]
+\centering
+\captionsetup{font=small}
+\caption{Baseline characteristics of the four analysis cohorts}
+\label{tab:cohorts}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+& CHARLS 2015 & NHANES pooled & CRP-inclusive pool & Three-cycle full6 \\
+\midrule
+Participants, n & 10,470 & 17,804 & 8,334 & 7,969 \\
+All-cause deaths & 651 & 3,446 & 1,561 & 1,451 \\
+Cardiovascular deaths & -- & 1,010 & 506 & 459 \\
+Marker set & 9-marker & 6-marker & lab-only & full6 \\
+Age, y & 60.0 [52.0--66.0] & 60.0 [51.0--69.0] & 62.0 [54.0--71.0] & 62.0 [54.0--71.0] \\
+Male, \% & 48 & 48 & 49 & 49 \\
+BMI, kg/m\textsuperscript{2} & 23.5 [21.3--26.0] & 28.2 [25.0--31.9] & 28.8 [25.3--33.4] & 28.5 [25.1--33.0] \\
+SBP, mmHg & 126.0 [114.0--140.3] & 128.0 [117.3--139.3] & 129.3 [118.7--143.3] & 130.7 [119.0--144.7] \\
+DBP, mmHg & 74.7 [67.7--82.7] & 72.0 [66.0--78.7] & 72.0 [64.0--79.3] & 72.0 [64.0--80.0] \\
+Total cholesterol, mg/dL & 181.1 [159.5--205.0] & 202.0 [179.0--225.0] & 196.0 [170.0--224.2] & 197.0 [170.0--225.0] \\
+HDL cholesterol, mg/dL & 50.2 [43.2--57.9] & 52.0 [43.0--62.0] & 51.0 [41.0--62.0] & 51.0 [41.0--62.0] \\
+CRP, mg/L & 1.4 [0.7--2.6] & -- & 1.3 [0.5--3.6] & 1.3 [0.5--3.5] \\
+Glucose, mg/dL & 95.5 [88.3--106.3] & -- & 106.0 [97.0--120.8] & 106.0 [97.0--120.0] \\
+Creatinine, mg/dL & 0.8 [0.7--0.9] & 0.9 [0.8--1.0] & 0.9 [0.7--1.1] & -- \\
+Network distance (DM), z & $-$0.13 [$-$0.29--0.09] & $-$0.26 [$-$0.69--0.44] & $-$0.15 [$-$0.69--0.51] & $-$0.27 [$-$0.63--0.31] \\
+Median follow-up, y & 5.00 & 9.17 & 3.58 & 3.58 \\
+\bottomrule
+\end{tabular}
+}
+\par\vspace{3pt}
+\small Values are median [IQR] or percentage where noted. The CHARLS column is source-rebuilt from official modules and uses the 9-marker score. The NHANES pooled (6-marker) cohort is the other primary association analysis; the CRP-inclusive pool (lab-only CRP+TC+HDL) and the three-cycle full6 set (CRP+TC+HDL+SBP+DBP+BMI) are exploratory subgroup-analysis layers. The marker set identifies the inputs to the primary DM calculation; the table also reports descriptive baseline characteristics that are not inputs to every set. $--$ denotes an unavailable measurement (the NHANES pooled 6-marker set lacks CRP and glucose; the three-cycle full6 set lacks complete creatinine and glucose coverage). Follow-up for the NHANES pooled and CRP-inclusive pools is through December 31, 2019.
+\end{table}
+
+\begin{table}[ht]
+\centering
+\captionsetup{font=small}
+\caption{Per 1-SD network distance and mortality}
+\label{tab:persd}
+\small
+\begin{tabular}{lccc}
+\toprule
+Cohort / set & Outcome & HR (95\% CI) & P \\
+\midrule
+Common-five, CHARLS source-rebuilt & all-cause & 1.040 (0.987--1.095) & 0.143 \\
+Common-five, CHARLS source-rebuilt\textsuperscript{c} & all-cause & 1.040 (0.962--1.123) & 0.324 \\
+Common-five, CHARLS source-rebuilt\textsuperscript{d} & all-cause & 1.038 (0.986--1.093) & 0.155 \\
+\rowcolor{gray!10}\textbf{Common-five, NHANES\textsuperscript{a}} & all-cause & \textbf{1.134 (1.088--1.182)} & \textbf{2.8e-9} \\
+Common-five, NHANES\textsuperscript{b} & all-cause & 1.148 (1.101--1.197) & 8.2e-11 \\
+Common-five, NHANES\textsuperscript{e} & all-cause & 1.193 (1.129--1.260) & 2.8e-10 \\
+Common-five, NHANES\textsuperscript{f} & all-cause & 1.193 (1.131--1.258) & 1.4e-9 \\
+\rowcolor{gray!10}\textbf{CHARLS 2015 (9-marker, source-rebuilt)} & all-cause & \textbf{1.060 (1.014--1.107)} & \textbf{0.010} \\
+NHANES pooled (6-marker) & all-cause & 1.095 (1.055--1.138) & 2.6e-6 \\
+NHANES pooled (6-marker) & cardiovascular & 1.230 (1.149--1.317) & 2.4e-9 \\
+Pooled lab-only (CRP+TC+HDL) & all-cause & 1.146 (1.105--1.188) & 1.6e-13 \\
+Pooled no-CRP (TC+HDL) & all-cause & 1.141 (1.086--1.200) & 2.1e-7 \\
+Three-cycle full6 & all-cause & 1.112 (1.071--1.155) & 3.2e-8 \\
+Cycle I/J full6 (two-cycle sensitivity) & all-cause & 1.224 (1.126--1.330) & 1.8e-6 \\
+Cycle I/J lab-only (CRP+TC+HDL) & all-cause & 1.352 (1.230--1.487) & 4.0e-10 \\
+Cycle I/J full6 no-CRP (TC+HDL+SBP+DBP+BMI) & all-cause & 1.183 (1.084--1.290) & 1.6e-4 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+\small The first seven rows use an identical five-marker complete-case score (log total cholesterol, log HDL cholesterol, SBP, DBP and BMI) in both cohorts. CHARLS duration is baseline-to-observed-follow-up interview time; a death recorded at a follow-up interview has an upper-bound event time. \textsuperscript{a} NHANES baseline hazards are stratified by survey wave. \textsuperscript{b} NHANES sensitivity additionally adjusted for education and smoking, with wave-stratified baseline hazards. \textsuperscript{c} Source-rebuilt CHARLS sensitivity additionally adjusted for grouped education, smoking and alcohol (N = 3,623; 339 deaths). \textsuperscript{d} Same CHARLS covariates with explicit missing categories (N = 10,307; 622 deaths); this is not multiple imputation. \textsuperscript{e} NHANES supplied sampling weights with robust variance and wave-stratified baseline hazards; this is not a design-based survey estimate. \textsuperscript{f} NHANES official DEMO design sensitivity: WTMEC2YR/8 across cycles B--I; Taylor-linearized weighted Breslow Cox variance with masked PSU nested in masked stratum (120 strata, 244 PSUs, df = 124). The remaining estimates use cohort-specific marker sets and are age/sex-adjusted. The three-cycle full6 per-SD association had a positive proportional-hazards diagnostic (rank-based P = 0.005) and is descriptive only.
+\end{table}
+
+\begin{table}[ht]
+\centering
+\captionsetup{font=small}
+\caption{Exploratory high-DM subgroup contrast within the low-proxy-risk stratum}
+\label{tab:disc}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Cohort / set & High-DM / low-DM $n$ (deaths) & HR (95\% CI) & P & FDR $q$ \\
+\midrule
+Pooled lab-only (CRP+TC+HDL) & 635/1857 (75/165) & 1.485 (1.126--1.958) & 0.005 & 0.0066 \\
+Pooled no-CRP (TC+HDL) & 712/1780 (78/162) & 1.588 (1.208--2.087) & 9.1e-4 & 0.0020 \\
+\rowcolor{gray!10}\textbf{Three-cycle full6 (CRP,TC,HDL,SBP,DBP,BMI)} & \textbf{308/2381 (28/139)} & \textbf{2.08 (1.38--3.14)} & \textbf{0.0005} & \textbf{0.0020} \\
+Cycle I/J pooled lab3 (two-cycle sensitivity) & 559/1429 (12/15) & 1.83 (0.86--3.93) & 0.12 & 0.132 \\
+Cycle I/J pooled full6 (two-cycle sensitivity) & 261/1727 (11/16) & 4.21 (1.93--9.14) & 0.0003 & 0.0020 \\
+Cycle I/J full6 no-CRP & 252/1736 (10/17) & 3.85 (1.75--8.46) & 0.0008 & 0.0020 \\
+Cycle I/J full8 (+creatinine, glucose) & 262/1726 (10/17) & 3.48 (1.58--7.68) & 0.002 & 0.0030 \\
+Cycle I full6 (sensitivity, single-cycle) & 154/862 (9/11) & 4.39 (1.80--10.73) & 0.001 & 0.0022 \\
+CHARLS (9-marker, source-rebuilt) & 945/2325 (22/44) & 1.49 (0.89--2.49) & 0.132 & 0.132 \\
+\bottomrule
+\end{tabular}
+}
+\par\vspace{3pt}
+\small Benjamini--Hochberg q values use all nine displayed high-DM contrasts. Because marker sets and participants overlap and most analyses were post hoc, FDR adjustment is a transparency sensitivity and does not make these contrasts confirmatory.
+\end{table}
+
+\newpage
+% ============================================================
+% FIGURES
+% ============================================================
+
+\section*{Figures}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_strobe.pdf}
+\caption{Study flow based on the analytic data files. Left: source-rebuilt CHARLS 2015 branch, constructed from official blood, biomarker, demographic, health-status and follow-up modules. Right: NHANES pooled 6-marker branch. The dashed branch denotes the parallel CRP-inclusive analysis (1999--2000, 2015--2016 and 2017--2018); the extended full6 cohort includes all three cycles with observed BMI and blood pressure. Counts at every sequential exclusion step reconcile to the corresponding final analytic cohort.}
+\label{fig:flow}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig2_forest.pdf}
+\caption{Harmonized common-five-marker network distance and all-cause mortality. Scores use log total cholesterol, log HDL cholesterol, SBP, DBP and BMI. CHARLS estimates use the source-rebuilt cohort and individual baseline-to-observed-follow-up interview intervals; death times are upper bounds at the follow-up interview. The first and third estimates are age/sex-adjusted, and NHANES baseline hazards are stratified by survey wave. The CHARLS sensitivity additionally adjusted for grouped education, smoking and alcohol; the NHANES sensitivity additionally adjusted for education and smoking. A pooled effect is not displayed because the two cohort estimates were heterogeneous ($I^2$ = 85\%).}
+\label{fig:forest}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig3_systemsweep_EJPC_draft.pdf}
+\caption{Two-cycle sensitivity: exploratory high-DM subgroup HR across marker-set breadth (pooled NHANES cycles I+J; total N = 5,761). The contrast is evaluated within the operational low-risk-proxy stratum. Lab-only (CRP+TC+HDL) is compared with full6/full8 variants. The horizontal dotted line marks HR = 1.}
+\label{fig:sweep}
+\end{figure}
+
+\clearpage
+% ============================================================
+% DECLARATIONS
+% ============================================================
+
+\section*{Declarations}
+
+\subsection*{Ethics approval and consent to participate}
+This study was a secondary analysis of publicly available, de-identified population survey data. No new participant contact, intervention, or collection of identifiable data occurred; therefore, no additional informed consent was required. The CHARLS main household survey (including anthropometry) was approved by the Peking University IRB (IRB00001052-11015) and the biomarker collection by IRB00001052-11014. The NHANES cycles used were approved by the NCHS ERB under protocols No.~98-12 (1999--2000), No.~2011-17 (2015--2016 and early 2017--2018), and No.~2018-01 (later 2017--2018). All participants provided written informed consent at original data collection.
+
+\subsection*{Consent for publication}
+Not applicable.
+
+\subsection*{Data Availability Statement}
+CHARLS 2015 data are available from the CHARLS project at Peking University (\url{https://charls.pku.edu.cn/}). NHANES data are available from the National Center for Health Statistics (\url{https://wwwn.cdc.gov/nchs/nhanes/}); the linked mortality files were obtained from the NCHS Data Linkage program. A versioned local reproducibility archive, excluding third-party source data, accompanies this submission package. Before submission, the authors must deposit the exact release in a public repository or archive and replace this sentence with the permanent repository URL and persistent identifier.
+
+\subsection*{Competing interests}
+The authors declare that they have no competing interests.
+
+\subsection*{Funding}
+This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\subsection*{Authors' contributions}
+Qingsong Gong conceived and designed the study, performed the statistical analysis, interpreted the results, and drafted the manuscript. Yuzhi Fan, Sixuan Shao, Xiaohan Li, and Yajing Du contributed to data acquisition, literature review, and critical revision of the manuscript. Qingping Guo supervised the study, provided clinical interpretation, and approved the final version for submission. All authors read and approved the final manuscript.
+
+\subsection*{Acknowledgements}
+We thank the China Health and Retirement Longitudinal Study (CHARLS) team at Peking University and the National Center for Health Statistics (NCHS) for the NHANES data and linked mortality files. The analysis used Python 3.12 with pandas, numpy, scipy, scikit-learn, and lifelines.
+
+\clearpage
+% ============================================================
+\printbibliography
+% ============================================================
+
+\end{document}

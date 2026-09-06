@@ -1,0 +1,55 @@
+project_id: ejpc_presubmission_review_20260826
+analysis_id: nhanes_cycle_IJ_full6_expanded_adjustment
+status: planned_before_execution
+research_question: >-
+  In the exploratory NHANES cycle I/J full6 low-proxy-risk subgroup contrast,
+  does the high-DM versus low-DM all-cause mortality association persist after
+  adjustment for non-score demographic covariates and after avoiding biomarker
+  median imputation?
+analysis_population:
+  source: data/crp_cohort_raw.csv
+  cycles: [I, J]
+  inclusion: age >= 45 years; mortality-linkage eligible; observed BMI, SBP and DBP
+  exclusion: baseline CVD or cancer exclusion already encoded in the analysis file
+  unit: participant
+  outcome: all-cause mortality (died) over follow-up years (fu_years)
+exposure:
+  score: per-cycle healthy-reference Ledoit-Wolf Mahalanobis distance using CRP, TC, HDL, SBP, DBP and BMI
+  contrast: high DM (upper tertile) versus low DM within the operational low-proxy-risk stratum
+  low_proxy_risk: age <65 years, SBP <140 mmHg, and TC/HDL below the sample 80th percentile
+estimands:
+  primary_reproduction: age- and sex-adjusted Cox hazard ratio
+  expanded_adjustment: >-
+    Cox hazard ratio adjusted for age, sex, race/ethnicity and education;
+    this excludes score components and avoids adjustment for potential mediators.
+  complete_case_score: >-
+    Expanded-adjustment Cox model after re-estimating the DM score and subgroup
+    labels without biomarker median imputation.
+  expanded_adjustment_stratified_cycle: >-
+    Expanded-adjustment Cox model stratified by NHANES cycle to check that the
+    demographic adjustment does not rely on a common baseline hazard across
+    the two cycles.
+missing_data:
+  primary_score: existing median-imputed marker convention reproduced for continuity
+  covariates: complete case; education codes 7 (refused) and 9 (unknown) treated as missing
+  sensitivity: complete observed values for all six score markers, no imputation
+  imputation: no new multiple imputation
+model_specification:
+  model: Cox proportional hazards regression
+  covariates: [age, male, RIDRETH1, DMDEDUC2]
+  categorical_covariates: [RIDRETH1, DMDEDUC2]
+  event_threshold_note: high-DM subgroup has only 11 deaths; results remain exploratory and are not clinical reclassification estimates
+  survey_design: >-
+    No design-based survey variance analysis is undertaken because strata and PSU
+    variables are not present in the reproducibility dataset; the manuscript will
+    explicitly retain this as a limitation rather than overstate weighted inference.
+reporting:
+  confidence_interval: 95%
+  significance: two-sided P values; exploratory analyses are not presented as confirmatory
+  software: Python 3.12, pandas, scikit-learn Ledoit-Wolf, lifelines CoxPHFitter
+quality_checks:
+  - confirm cohort and event counts before each model
+  - confirm score components are not used as adjustment covariates
+  - confirm that baseline CVD/cancer flags are structurally zero after the cohort exclusions; do not fit a non-identifiable model
+  - report high-DM and reference event counts with each estimate
+  - save machine-readable results and a human-readable methods record

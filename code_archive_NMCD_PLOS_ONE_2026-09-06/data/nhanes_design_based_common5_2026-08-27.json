@@ -1,0 +1,68 @@
+{
+  "analysis_id": "nhanes_design_based_common5_2026-08-27",
+  "analysis_scope": "NHANES 2001-2016 (cycles B-I) manuscript common-five primary component only",
+  "inputs": [
+    "data/nhanes_raw.csv",
+    "data/raw_public/nhanes_demographics/DEMO_B.XPT through DEMO_I.XPT"
+  ],
+  "processing_outputs": [
+    "data/processed_nhanes_design/nhanes_demographics_design_fields_BI_2026-08-27.csv",
+    "data/processed_nhanes_design/nhanes_common5_design_linked_2026-08-27.csv"
+  ],
+  "linkage": {
+    "analytic_records": 15339,
+    "deaths": 2648,
+    "matched_design_records": 15339,
+    "unmatched_design_records": 0,
+    "analytic_weight_matches_official_wtmec2yr": true,
+    "combined_weight": "WTMEC2YR / 8 for cycles B-I (2001-2016)"
+  },
+  "model": {
+    "method": "Sampling-weighted Breslow Cox model; baseline hazard stratified by survey wave; Taylor linearization of Cox score contributions at nested masked PSU within masked stratum.",
+    "covariates": [
+      "DM_common5_z",
+      "age",
+      "male"
+    ],
+    "exposure": "DM_common5_z, per 1 SD",
+    "ties": "Breslow",
+    "point_estimate_hr": 1.1927002139590142,
+    "ci_low": 1.1308864513142454,
+    "ci_high": 1.2578926900439018,
+    "p_value_t": 1.3514516048434202e-09,
+    "t_statistic": 6.5539517877306555,
+    "standard_error": 0.026887567943791327,
+    "ci_distribution": "t distribution using public masked design degrees of freedom"
+  },
+  "design": {
+    "psu": "SDMVPSU nested in SDMVSTRA",
+    "strata": "SDMVSTRA",
+    "subpopulation_variance": "All B-I public demographic PSUs are retained in the linearization variance; non-analytic records contribute zero score.",
+    "strata_n": 120,
+    "psu_n": 244,
+    "design_df": 124,
+    "min_psu_per_stratum": 2,
+    "max_psu_per_stratum": 3
+  },
+  "diagnostics": {
+    "score_sum_max_abs": 8.94651748239994e-08,
+    "iterations": 5,
+    "final_max_abs_step": 3.7775137673089164e-11,
+    "reference_n_by_wave": {
+      "B": 78,
+      "C": 65,
+      "D": 87,
+      "E": 90,
+      "F": 104,
+      "G": 85,
+      "H": 104,
+      "I": 82
+    }
+  },
+  "limitations": [
+    "The public SDMVPSU and SDMVSTRA variables are masked variance units, not true sampling units; they are intended for public-use variance approximation.",
+    "This is an observational association, not causal or clinical-prediction evidence.",
+    "The exploratory full6 three-cycle model is not re-estimated here because it includes 1999-2000, whose multi-cycle weighting requires a different official construction than simple division of WTMEC2YR by the number of cycles.",
+    "Breslow tie handling was selected for transparent local Taylor linearization; it should be reported as a sensitivity implementation rather than substituted silently for the original Efron-based robust model."
+  ]
+}

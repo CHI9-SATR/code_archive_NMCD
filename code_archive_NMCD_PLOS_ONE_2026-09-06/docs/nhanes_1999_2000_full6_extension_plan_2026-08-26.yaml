@@ -1,0 +1,108 @@
+plan_version: 1.1
+status: approved_by_author_2026-08-26
+
+activation_gate:
+  data_sufficiency: INSUFFICIENT
+  critical_gap: >-
+    The current full6 analysis omits the 1999--2000 NHANES cycle because the
+    local mirror lacks BMI and blood-pressure files; this prevents use of its
+    longer public mortality follow-up and leaves only 11 deaths in the exposed
+    high-DM subgroup of the two-cycle contrast.
+  cleaning_or_derivation_can_repair: false
+  web_evidence_methodologically_appropriate: true
+  acquisition_activated: true
+
+crawl_gate:
+  crawl_necessity: BLOCKED
+  existing_data_checked: true
+  official_download_checked: true
+  open_repository_checked: false
+  paid_licensed_source_checked: false
+  authorized_export_checked: false
+  rejection_reasons:
+    crawl: Official NCHS XPT downloads are available; crawling is unnecessary.
+  permission_status: Public-use official NHANES data files.
+  justification: Official-file download only.
+
+research_link:
+  research_question: >-
+    Does inclusion of the 1999--2000 NHANES cycle improve precision and
+    robustness of the exploratory full6 mortality analysis?
+  intended_inference: Exploratory association; not clinical reclassification validation.
+  unit_of_analysis: Eligible individual participant.
+  constructs:
+    - BMI
+    - repeated systolic and diastolic blood pressure
+    - all-cause mortality follow-up
+  observable_signals:
+    - BMXBMI
+    - BPXSY1--BPXSY4
+    - BPXDI1--BPXDI4
+    - SEQN
+
+scope:
+  population: NHANES 1999--2000 participants already represented in the local CRP cohort.
+  time_range: 1999--2000 baseline; public linked mortality through 31 December 2019.
+  geography: United States.
+  languages: [English]
+  inclusion_rules:
+    - Existing CRP-cohort eligibility and exclusions.
+    - Non-missing BMI, SBP and DBP for the full6 layer.
+  exclusion_rules:
+    - Existing cohort exclusions plus missing full6 anthropometric or blood-pressure inputs.
+  sampling_rule: Entire official 1999--2000 public-use files; merge by SEQN.
+  stopping_rule: Exactly two official source files.
+  expected_volume: Two XPT files.
+
+selected_source:
+  name: NHANES 1999--2000 Body Measures and Blood Pressure
+  official_url: https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=1999
+  source_family: official survey data
+  access_route: ordinary official webpage download
+  access_status: free
+  price_model: none
+  price_verified_on: 2026-08-26
+  license: Public-use NHANES data; retain original files and documentation.
+  research_use_rights: Public download; participant-level files will not be redistributed in the code archive.
+  export_limits: none identified for the two public XPT files
+  free_alternative: null
+  selection_reason: Direct official source for the missing full6 fields.
+
+output:
+  format: XPT retained unchanged, processed CSV generated separately
+  record_key: SEQN
+  content_fields: [SEQN, BMXBMI, BPXSY1, BPXSY2, BPXSY3, BPXSY4, BPXDI1, BPXDI2, BPXDI3, BPXDI4]
+  provenance_fields: [source_name, source_url_or_record_id, collected_at, query_or_filter, raw_record_reference]
+
+compliance:
+  official_documentation_checked: true
+  terms_checked: true
+  robots_checked_if_crawling: false
+  privacy_reviewed: true
+  ethics_reviewed: true
+  copyright_reviewed: true
+  unresolved_items: []
+
+pilot:
+  target_size: Two official file headers plus the first 20 records each.
+  status: pending
+  critical_fields_present: null
+  parsing_accuracy_checked: false
+  missingness_summary: null
+  duplicate_summary: null
+  bias_notes:
+    - Measurement protocol differs by NHANES cycle; score construction remains per cycle.
+  decision: pending
+
+full_collection:
+  status: pending
+  raw_files: []
+  data_dictionary: null
+  collection_log: null
+  final_record_count: null
+  known_failures: []
+
+post_collection_review:
+  user_decision: approved_by_execute_message
+  requested_changes: []
+  cleaning_handoff: approved_by_execute_message

@@ -1,0 +1,23 @@
+contract_version: "1.0"
+execution_status: EXECUTED_LOCAL
+sample_unit: "NHANES participant; variance clustered at masked PSU within masked stratum"
+input_files:
+  - data/nhanes_raw.csv
+  - data/raw_public/nhanes_demographics/DEMO_B.XPT through DEMO_I.XPT
+analysis_source:
+  - code/analysis/nhanes_design_based_common5.py
+software_version: "Python 3.12.10; pandas 2.3.3; NumPy 1.26.4; SciPy 1.17.1; lifelines 0.30.3"
+environment_notes:
+  - "No external API or package installation used."
+random_seed: null
+execution_log:
+  - docs/nhanes_design_based_common5_execution_2026-08-27.log
+output_files:
+  - data/nhanes_design_based_common5_2026-08-27.json
+  - docs/NHANES_DESIGN_BASED_COMMON5_2026-08-27.md
+assumptions_checked:
+  - "All analytic SEQN values matched official demographic design fields."
+  - "WTMEC2YR matched the supplied analytic weight."
+deviations_from_plan:
+  - "Executed with transparent local Breslow/Taylor implementation because a survey-capable R environment was unavailable."
+executed_on: "2026-08-27T10:04:53+00:00"

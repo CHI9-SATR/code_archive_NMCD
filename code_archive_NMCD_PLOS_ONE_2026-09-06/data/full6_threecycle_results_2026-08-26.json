@@ -1,0 +1,178 @@
+{
+  "analysis_id": "nhanes_full6_threecycle_1999_2000_extension",
+  "source": "data\\crp_cohort_raw.csv",
+  "raw_official_files": {
+    "BMX.xpt": {
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BMX.xpt",
+      "sha256": "6b9bc4d998c0004fc42b213cc7f5bf347df937707f46d6d25fab926723a60500"
+    },
+    "BPX.xpt": {
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BPX.xpt",
+      "sha256": "ab99dc870f4d5fbec80642ad4b72bde73cb50d0ae630f01c9e74de5a309759f4"
+    }
+  },
+  "cohort_audit": {
+    "source_records": 2304,
+    "bmx_rows": 9282,
+    "bpx_rows": 9282,
+    "matched_bmi": 2268,
+    "matched_sbp": 2240,
+    "matched_dbp": 2240,
+    "complete_full6_n": 2208,
+    "complete_full6_deaths": 1163,
+    "complete_full6_cvd_deaths": 391,
+    "bpx_readings": {
+      "systolic": [
+        "BPXSY1",
+        "BPXSY2",
+        "BPXSY3"
+      ],
+      "diastolic": [
+        "BPXDI1",
+        "BPXDI2",
+        "BPXDI3"
+      ]
+    },
+    "threecycle_n": 7969,
+    "threecycle_deaths": 1451,
+    "threecycle_cvd_deaths": 459,
+    "by_cycle": {
+      "I": {
+        "n": 2878,
+        "deaths": 202,
+        "cvd_deaths": 47
+      },
+      "J": {
+        "n": 2883,
+        "deaths": 86,
+        "cvd_deaths": 21
+      },
+      "late90s": {
+        "n": 2208,
+        "deaths": 1163,
+        "cvd_deaths": 391
+      }
+    }
+  },
+  "contrast_counts": {
+    "n": 2689,
+    "deaths": 167,
+    "high_dm_n": 308,
+    "high_dm_deaths": 28,
+    "low_dm_n": 2381,
+    "low_dm_deaths": 139
+  },
+  "per_1sd_dm_age_sex": {
+    "n": 7969,
+    "deaths": 1451,
+    "hr": 1.110344,
+    "ci_low": 1.069445,
+    "ci_high": 1.152807,
+    "p": 4.59639577390916e-08,
+    "ph_test_p_rank": 0.008501,
+    "stratified_by_cycle": false,
+    "penalizer": null
+  },
+  "per_1sd_dm_age_sex_cycle_stratified": {
+    "n": 7969,
+    "deaths": 1451,
+    "hr": 1.112162,
+    "ci_low": 1.071044,
+    "ci_high": 1.154858,
+    "p": 3.1876299780731364e-08,
+    "ph_test_p_rank": 0.005347,
+    "stratified_by_cycle": true,
+    "penalizer": null
+  },
+  "high_dm_vs_low_dm_age_sex": {
+    "n": 2689,
+    "deaths": 167,
+    "hr": 2.089725,
+    "ci_low": 1.384626,
+    "ci_high": 3.153883,
+    "p": 0.000449,
+    "ph_test_p_rank": 0.178137,
+    "stratified_by_cycle": false,
+    "penalizer": null
+  },
+  "high_dm_vs_low_dm_age_sex_cycle_stratified": {
+    "n": 2689,
+    "deaths": 167,
+    "hr": 2.080019,
+    "ci_low": 1.377404,
+    "ci_high": 3.141038,
+    "p": 0.000497,
+    "ph_test_p_rank": 0.173592,
+    "stratified_by_cycle": true,
+    "penalizer": null
+  },
+  "high_dm_vs_low_dm_age_sex_race_cycle_stratified": {
+    "n": 2689,
+    "deaths": 167,
+    "high_dm_n": 308,
+    "high_dm_deaths": 28,
+    "low_dm_n": 2381,
+    "low_dm_deaths": 139,
+    "hr": 2.045715,
+    "ci_low": 1.344544,
+    "ci_high": 3.112543,
+    "p": 0.00083,
+    "ph_test_p_rank": 0.122738,
+    "stratified_by_cycle": true,
+    "covariates": [
+      "age",
+      "male",
+      "RIDRETH1"
+    ]
+  },
+  "high_dm_vs_low_dm_age_sex_race_education_cycle_stratified": {
+    "n": 2105,
+    "deaths": 30,
+    "high_dm_n": 261,
+    "high_dm_deaths": 10,
+    "low_dm_n": 1844,
+    "low_dm_deaths": 20,
+    "hr": 3.396375,
+    "ci_low": 1.56372,
+    "ci_high": 7.376874,
+    "p": 0.002004,
+    "ph_test_p_rank": 0.243173,
+    "stratified_by_cycle": true,
+    "covariates": [
+      "age",
+      "male",
+      "RIDRETH1",
+      "DMDEDUC2"
+    ]
+  },
+  "high_dm_vs_low_dm_ridge_0_1_cycle_stratified": {
+    "n": 2689,
+    "deaths": 167,
+    "hr": 1.390381,
+    "ci_low": 1.034381,
+    "ci_high": 1.868906,
+    "p": 0.028965,
+    "ph_test_p_rank": 0.227442,
+    "stratified_by_cycle": true,
+    "penalizer": 0.1
+  },
+  "leave_one_exposed_event_out": {
+    "exposed_events_examined": 28,
+    "hr_min": 1.999686,
+    "hr_max": 2.06476,
+    "hr_median": 2.015971
+  },
+  "bootstrap_fixed_score_labels": {
+    "draws_requested": 200,
+    "draws_successful": 200,
+    "seed": 20260826,
+    "hr_median": 2.013724,
+    "ci_2_5": 1.315934,
+    "ci_97_5": 2.909863
+  },
+  "notes": [
+    "This is an exploratory three-cycle extension; it does not replace the original I/J analysis without transparent reporting.",
+    "The ridge-penalized Cox fit is not a Firth correction and is reported only as a shrinkage sensitivity analysis.",
+    "No survey strata/PSU variables are available in the prepared local cohort; no design-based variance analysis was performed."
+  ]
+}

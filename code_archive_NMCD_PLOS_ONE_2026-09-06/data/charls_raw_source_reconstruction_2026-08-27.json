@@ -1,0 +1,611 @@
+{
+  "analysis_id": "charls_raw_source_reconstruction_2026-08-27",
+  "source_files": {
+    "location": "external official CHARLS modules; not redistributed",
+    "sha256": {
+      "2015_blood": "352f8c7cb6be975b7caee22ef48bb3cb6b6ac036a36ca43df3ab4087f2301885",
+      "2015_biomarker": "ff26fed8998a03e3ad79ba25485d8e64b499208c73f6289fed52901a1042933c",
+      "2015_demographic": "908707595240fa676544e1e26bebb50c13944df335571f5c2828e9663006578a",
+      "2013_demographic": "869274dbd0c868561bea99f8b26104ab17b65cd9336c427cd4c79c89aa945814",
+      "2015_health": "9e4dc760dd1363ba1f41d551e16fa3ae998de96d4d3796c88e95340c7c52ae5c",
+      "2015_sample_information": "65a4026221f8cff0a86462602d4930c919faf335246a07eb8a3f509b998cbece",
+      "2018_sample_information": "51b66c071f4bd58dc51f88d92a664466e0b0fd11493dd42f5beee624a5a8fd82",
+      "2020_sample_information": "eecb8139bd3b13f4659d1e56a614386f65ffdda025ec6809382913729cef6552"
+    }
+  },
+  "field_mapping": {
+    "baseline_labs": "2015 Blood.dta",
+    "blood_pressure": "2015 Biomarker.dta, mean of three readings",
+    "BMI": "2015 Biomarker.dta weight/(height/100)^2 with prespecified physical plausibility bounds",
+    "age_sex": "2015 Demographic_Background.dta",
+    "education": "2015 Demographic_Background.bd001_w2_4 when 1--11, otherwise 2013 Demographic_Background.zbd001",
+    "smoking_alcohol": "2015 Health_Status_and_Functioning.da061/da061_w3 and da067",
+    "baseline_cvd": "2015 Health_Status_and_Functioning.dta: prior/current heart disease or stroke",
+    "baseline_cancer": "2015 Health_Status_and_Functioning.dta: prior/current cancer",
+    "mortality": "2018 and 2020 Sample_Infor.dta death flags; iyear/imonth are interview dates"
+  },
+  "source_counts": {
+    "blood_file_n": 13420,
+    "age_45_or_older": 12621,
+    "age_excluded": 799,
+    "source_cvd_positive": 1742,
+    "source_cancer_positive": 136,
+    "disease_excluded_after_age": 1791,
+    "no_disease_after_age": 10830,
+    "egfr_excluded_after_disease": 56,
+    "core_missing_excluded_after_egfr": 112,
+    "source_primary_eligible": 10662,
+    "wave_aware_observed": 13168,
+    "interview_dated_observed": 13168,
+    "education_nonmissing": 10551,
+    "smoking_nonmissing": 5719,
+    "alcohol_nonmissing": 13402
+  },
+  "results": {
+    "source_excluded_interview_dated": {
+      "label": "Source-rebuilt, source disease exclusions, interview-dated follow-up upper bound",
+      "eligible_n_before_common5_complete_case": 10470,
+      "n": 10307,
+      "deaths": 622,
+      "healthy_reference_n": 1988,
+      "hr": 1.0397259465011146,
+      "ci_low": 0.9868575545042022,
+      "ci_high": 1.0954266285885086,
+      "p": 0.1434388321165938,
+      "ph_test_p_rank": 0.43554099244126143,
+      "covariates": [
+        "age",
+        "male"
+      ]
+    },
+    "source_excluded_interview_dated_expanded": {
+      "label": "Source-rebuilt, source disease exclusions, interview-dated follow-up upper bound, expanded covariates",
+      "eligible_n_before_common5_complete_case": 10470,
+      "n": 3623,
+      "deaths": 339,
+      "healthy_reference_n": 1988,
+      "hr": 1.0397550119217889,
+      "ci_low": 0.9623015693296509,
+      "ci_high": 1.123442504172136,
+      "p": 0.3236218805190625,
+      "ph_test_p_rank": 0.24774215306437192,
+      "covariates": [
+        "age",
+        "male",
+        "education_group",
+        "smoking",
+        "alcohol"
+      ]
+    },
+    "source_excluded_legacy_compatible": {
+      "label": "Source-rebuilt, source disease exclusions, legacy-compatible follow-up",
+      "eligible_n_before_common5_complete_case": 10662,
+      "n": 10496,
+      "deaths": 622,
+      "healthy_reference_n": 2035,
+      "hr": 1.0478982093348397,
+      "ci_low": 0.9990232778132724,
+      "ci_high": 1.0991642352225628,
+      "p": 0.05487495880228652,
+      "ph_test_p_rank": 0.3134840937113396,
+      "covariates": [
+        "age",
+        "male"
+      ]
+    },
+    "source_excluded_wave_aware": {
+      "label": "Source-rebuilt, source disease exclusions, wave-aware censoring",
+      "eligible_n_before_common5_complete_case": 10470,
+      "n": 10307,
+      "deaths": 622,
+      "healthy_reference_n": 1988,
+      "hr": 1.0432606397699453,
+      "ci_low": 0.9937889604319222,
+      "ci_high": 1.0951950623602784,
+      "p": 0.08752411368962049,
+      "ph_test_p_rank": 0.30002463282851344,
+      "covariates": [
+        "age",
+        "male"
+      ]
+    },
+    "no_disease_exclusion_audit": {
+      "label": "Source-rebuilt audit, no source disease exclusions, legacy-compatible follow-up",
+      "eligible_n_before_common5_complete_case": 12424,
+      "n": 12188,
+      "deaths": 799,
+      "healthy_reference_n": 2166,
+      "hr": 1.0722570561147116,
+      "ci_low": 1.0345421830709318,
+      "ci_high": 1.1113468481052335,
+      "p": 0.00013411189054640736,
+      "ph_test_p_rank": 0.7216583466101699,
+      "covariates": [
+        "age",
+        "male"
+      ]
+    },
+    "source_excluded_legacy_compatible_expanded": {
+      "label": "Source-rebuilt, source disease exclusions, legacy-compatible follow-up, expanded covariates",
+      "eligible_n_before_common5_complete_case": 10662,
+      "n": 3677,
+      "deaths": 339,
+      "healthy_reference_n": 2035,
+      "hr": 1.055442564662626,
+      "ci_low": 0.9794033108925743,
+      "ci_high": 1.1373853803765686,
+      "p": 0.15723438851455795,
+      "ph_test_p_rank": 0.18867098240716776,
+      "covariates": [
+        "age",
+        "male",
+        "education_group",
+        "smoking",
+        "alcohol"
+      ]
+    },
+    "source_excluded_wave_aware_expanded": {
+      "label": "Source-rebuilt, source disease exclusions, wave-aware censoring, expanded covariates",
+      "eligible_n_before_common5_complete_case": 10470,
+      "n": 3623,
+      "deaths": 339,
+      "healthy_reference_n": 1988,
+      "hr": 1.0509997211617201,
+      "ci_low": 0.9746629044867127,
+      "ci_high": 1.1333153327136523,
+      "p": 0.1960433361353778,
+      "ph_test_p_rank": 0.18205888717646773,
+      "covariates": [
+        "age",
+        "male",
+        "education_group",
+        "smoking",
+        "alcohol"
+      ]
+    },
+    "source_excluded_9marker_legacy_compatible": {
+      "label": "Source-rebuilt 9-marker model, source disease exclusions, legacy-compatible follow-up",
+      "eligible_n_before_common5_complete_case": 10662,
+      "n": 10662,
+      "deaths": 651,
+      "healthy_reference_n": 2163,
+      "hr": 1.058530386890895,
+      "ci_low": 1.0139555225080874,
+      "ci_high": 1.105064822961651,
+      "p": 0.009560388896380709,
+      "ph_test_p_rank": 0.22502387196667967,
+      "markers": [
+        "ln_crp",
+        "sqrt_glu",
+        "hba1c",
+        "ln_tc",
+        "ln_hdl",
+        "ln_tg",
+        "sbp",
+        "dbp",
+        "bmi"
+      ],
+      "descriptives": {
+        "age": {
+          "median": 60.0,
+          "q25": 52.0,
+          "q75": 66.0
+        },
+        "bmi": {
+          "median": 23.550034593051365,
+          "q25": 21.288616258812656,
+          "q75": 26.016434807996884
+        },
+        "sbp": {
+          "median": 125.66666666666667,
+          "q25": 114.0,
+          "q75": 140.33333333333334
+        },
+        "dbp": {
+          "median": 74.66666666666667,
+          "q25": 67.66666666666667,
+          "q75": 82.33333333333333
+        },
+        "tc": {
+          "median": 181.08108520507812,
+          "q25": 159.45945739746094,
+          "q75": 205.01930236816406
+        },
+        "hdl": {
+          "median": 50.193050384521484,
+          "q25": 43.24324417114258,
+          "q75": 57.91505813598633
+        },
+        "crp": {
+          "median": 1.399999976158142,
+          "q25": 0.699999988079071,
+          "q75": 2.5999999046325684
+        },
+        "glu": {
+          "median": 95.49549865722656,
+          "q25": 88.28829193115234,
+          "q75": 106.30630493164062
+        },
+        "creat": {
+          "median": 0.7624436020851135,
+          "q25": 0.6572399735450745,
+          "q75": 0.89479660987854
+        },
+        "DM9_z": {
+          "median": -0.12860866827120354,
+          "q25": -0.29540881673403485,
+          "q75": 0.09177801972797542
+        },
+        "male_percent": 48.021009191521294
+      },
+      "exploratory_discordance": {
+        "low_dm_n": 2366,
+        "low_dm_deaths": 44,
+        "high_dm_n": 984,
+        "high_dm_deaths": 24,
+        "hr": 1.5585689488058048,
+        "ci_low": 0.9454758572004516,
+        "ci_high": 2.5692217835940223,
+        "p": 0.08183915738856143,
+        "low_risk_definition": "age <65 years, source-defined no hypertension/diabetes, and SBP <140 mmHg"
+      }
+    },
+    "source_excluded_9marker_interview_dated": {
+      "label": "Source-rebuilt 9-marker model, source disease exclusions, interview-dated follow-up upper bound",
+      "eligible_n_before_common5_complete_case": 10470,
+      "n": 10470,
+      "deaths": 651,
+      "healthy_reference_n": 2111,
+      "hr": 1.059648680508183,
+      "ci_low": 1.0138739873560683,
+      "ci_high": 1.107490023519453,
+      "p": 0.010125295987812033,
+      "ph_test_p_rank": 0.3290847315334213,
+      "markers": [
+        "ln_crp",
+        "sqrt_glu",
+        "hba1c",
+        "ln_tc",
+        "ln_hdl",
+        "ln_tg",
+        "sbp",
+        "dbp",
+        "bmi"
+      ],
+      "descriptives": {
+        "age": {
+          "median": 60.0,
+          "q25": 52.0,
+          "q75": 66.0
+        },
+        "bmi": {
+          "median": 23.53697401632629,
+          "q25": 21.270151092831227,
+          "q75": 26.01576078678763
+        },
+        "sbp": {
+          "median": 126.0,
+          "q25": 114.0,
+          "q75": 140.33333333333334
+        },
+        "dbp": {
+          "median": 74.66666666666667,
+          "q25": 67.66666666666667,
+          "q75": 82.66666666666667
+        },
+        "tc": {
+          "median": 181.08108520507812,
+          "q25": 159.45945739746094,
+          "q75": 205.01930236816406
+        },
+        "hdl": {
+          "median": 50.193050384521484,
+          "q25": 43.24324417114258,
+          "q75": 57.91505813598633
+        },
+        "crp": {
+          "median": 1.399999976158142,
+          "q25": 0.699999988079071,
+          "q75": 2.5999999046325684
+        },
+        "glu": {
+          "median": 95.49549865722656,
+          "q25": 88.28829193115234,
+          "q75": 106.30630493164062
+        },
+        "creat": {
+          "median": 0.7624436020851135,
+          "q25": 0.6572399735450745,
+          "q75": 0.894513800740242
+        },
+        "DM9_z": {
+          "median": -0.12699392535202428,
+          "q25": -0.2900676965765854,
+          "q75": 0.0872790716068555
+        },
+        "male_percent": 48.11843361986629
+      },
+      "exploratory_discordance": {
+        "low_dm_n": 2325,
+        "low_dm_deaths": 44,
+        "high_dm_n": 945,
+        "high_dm_deaths": 22,
+        "hr": 1.4860603470700897,
+        "ci_low": 0.888000176043624,
+        "ci_high": 2.4869086906865507,
+        "p": 0.1315989854506971,
+        "low_risk_definition": "age <65 years, source-defined no hypertension/diabetes, and SBP <140 mmHg"
+      }
+    },
+    "source_excluded_9marker_wave_aware": {
+      "label": "Source-rebuilt 9-marker model, source disease exclusions, wave-aware censoring",
+      "eligible_n_before_common5_complete_case": 10470,
+      "n": 10470,
+      "deaths": 651,
+      "healthy_reference_n": 2111,
+      "hr": 1.0599057409191364,
+      "ci_low": 1.014814489266878,
+      "ci_high": 1.1070005321316507,
+      "p": 0.008717127351331335,
+      "ph_test_p_rank": 0.26816066320466897,
+      "markers": [
+        "ln_crp",
+        "sqrt_glu",
+        "hba1c",
+        "ln_tc",
+        "ln_hdl",
+        "ln_tg",
+        "sbp",
+        "dbp",
+        "bmi"
+      ],
+      "descriptives": {
+        "age": {
+          "median": 60.0,
+          "q25": 52.0,
+          "q75": 66.0
+        },
+        "bmi": {
+          "median": 23.53697401632629,
+          "q25": 21.270151092831227,
+          "q75": 26.01576078678763
+        },
+        "sbp": {
+          "median": 126.0,
+          "q25": 114.0,
+          "q75": 140.33333333333334
+        },
+        "dbp": {
+          "median": 74.66666666666667,
+          "q25": 67.66666666666667,
+          "q75": 82.66666666666667
+        },
+        "tc": {
+          "median": 181.08108520507812,
+          "q25": 159.45945739746094,
+          "q75": 205.01930236816406
+        },
+        "hdl": {
+          "median": 50.193050384521484,
+          "q25": 43.24324417114258,
+          "q75": 57.91505813598633
+        },
+        "crp": {
+          "median": 1.399999976158142,
+          "q25": 0.699999988079071,
+          "q75": 2.5999999046325684
+        },
+        "glu": {
+          "median": 95.49549865722656,
+          "q25": 88.28829193115234,
+          "q75": 106.30630493164062
+        },
+        "creat": {
+          "median": 0.7624436020851135,
+          "q25": 0.6572399735450745,
+          "q75": 0.894513800740242
+        },
+        "DM9_z": {
+          "median": -0.12699392535202428,
+          "q25": -0.2900676965765854,
+          "q75": 0.0872790716068555
+        },
+        "male_percent": 48.11843361986629
+      },
+      "exploratory_discordance": {
+        "low_dm_n": 2325,
+        "low_dm_deaths": 44,
+        "high_dm_n": 945,
+        "high_dm_deaths": 22,
+        "hr": 1.4591276951083147,
+        "ci_low": 0.8724997501720388,
+        "ci_high": 2.4401767796636022,
+        "p": 0.149836168078546,
+        "low_risk_definition": "age <65 years, source-defined no hypertension/diabetes, and SBP <140 mmHg"
+      }
+    },
+    "source_excluded_9marker_no_egfr_threshold": {
+      "label": "Source-rebuilt 9-marker model, source disease exclusions, no eGFR threshold sensitivity",
+      "eligible_n_before_common5_complete_case": 10671,
+      "n": 10671,
+      "deaths": 655,
+      "healthy_reference_n": 2163,
+      "hr": 1.0577241717072525,
+      "ci_low": 1.0131096766259076,
+      "ci_high": 1.1043033634224237,
+      "p": 0.010700900907051515,
+      "ph_test_p_rank": 0.23427840794183666,
+      "markers": [
+        "ln_crp",
+        "sqrt_glu",
+        "hba1c",
+        "ln_tc",
+        "ln_hdl",
+        "ln_tg",
+        "sbp",
+        "dbp",
+        "bmi"
+      ],
+      "descriptives": {
+        "age": {
+          "median": 60.0,
+          "q25": 52.0,
+          "q75": 66.0
+        },
+        "bmi": {
+          "median": 23.549280115001903,
+          "q25": 21.288660876360648,
+          "q75": 26.01572288855563
+        },
+        "sbp": {
+          "median": 125.66666666666667,
+          "q25": 114.0,
+          "q75": 140.33333333333334
+        },
+        "dbp": {
+          "median": 74.66666666666667,
+          "q25": 67.66666666666667,
+          "q75": 82.33333333333333
+        },
+        "tc": {
+          "median": 181.08108520507812,
+          "q25": 159.45945739746094,
+          "q75": 205.01930236816406
+        },
+        "hdl": {
+          "median": 50.193050384521484,
+          "q25": 43.24324417114258,
+          "q75": 57.91505813598633
+        },
+        "crp": {
+          "median": 1.399999976158142,
+          "q25": 0.699999988079071,
+          "q75": 2.5999999046325684
+        },
+        "glu": {
+          "median": 95.49549865722656,
+          "q25": 88.28829193115234,
+          "q75": 106.30630493164062
+        },
+        "creat": {
+          "median": 0.7635748386383057,
+          "q25": 0.6572399735450745,
+          "q75": 0.89479660987854
+        },
+        "DM9_z": {
+          "median": -0.12858377105240917,
+          "q25": -0.29538181306286904,
+          "q75": 0.09161575021145435
+        },
+        "male_percent": 48.02736388342236
+      },
+      "exploratory_discordance": {
+        "low_dm_n": 2367,
+        "low_dm_deaths": 44,
+        "high_dm_n": 985,
+        "high_dm_deaths": 24,
+        "hr": 1.55851811324374,
+        "ci_low": 0.9454412242266937,
+        "ci_high": 2.5691482950678033,
+        "p": 0.08186406704937096,
+        "low_risk_definition": "age <65 years, source-defined no hypertension/diabetes, and SBP <140 mmHg"
+      }
+    }
+  },
+  "common5_two_cohort_descriptive_meta_analysis": {
+    "hr": 1.0874321704447283,
+    "ci_low": 0.9989030469459299,
+    "ci_high": 1.1838073063582728,
+    "q": 6.503416987922607,
+    "i2_percent": 84.62346791145202,
+    "tau2": 0.0031806970748929782
+  },
+  "legacy_audit": {
+    "status": "available",
+    "linked_n": 12621,
+    "field_agreement": {
+      "age": {
+        "paired_n": 12621,
+        "within_float_tolerance": 1.0
+      },
+      "male": {
+        "paired_n": 12621,
+        "within_float_tolerance": 0.9939782901513351
+      },
+      "crp": {
+        "paired_n": 12563,
+        "within_float_tolerance": 1.0
+      },
+      "glu": {
+        "paired_n": 12594,
+        "within_float_tolerance": 1.0
+      },
+      "hba1c": {
+        "paired_n": 12611,
+        "within_float_tolerance": 1.0
+      },
+      "tc": {
+        "paired_n": 12565,
+        "within_float_tolerance": 1.0
+      },
+      "tg": {
+        "paired_n": 12565,
+        "within_float_tolerance": 1.0
+      },
+      "hdl": {
+        "paired_n": 12565,
+        "within_float_tolerance": 1.0
+      },
+      "ldl": {
+        "paired_n": 12564,
+        "within_float_tolerance": 1.0
+      },
+      "creat": {
+        "paired_n": 12563,
+        "within_float_tolerance": 1.0
+      },
+      "ua": {
+        "paired_n": 12594,
+        "within_float_tolerance": 1.0
+      },
+      "wbc": {
+        "paired_n": 12464,
+        "within_float_tolerance": 1.0
+      },
+      "hb": {
+        "paired_n": 12464,
+        "within_float_tolerance": 1.0
+      },
+      "plt": {
+        "paired_n": 12459,
+        "within_float_tolerance": 1.0
+      },
+      "waist": {
+        "paired_n": 12418,
+        "within_float_tolerance": 1.0
+      },
+      "sbp": {
+        "paired_n": 12453,
+        "within_float_tolerance": 1.0
+      },
+      "dbp": {
+        "paired_n": 12394,
+        "within_float_tolerance": 1.0
+      }
+    },
+    "outcome_agreement": {
+      "death": 1.0,
+      "legacy_follow_up": 1.0
+    },
+    "legacy_placeholder_disease_flags": {
+      "cvd_sum": 0.0,
+      "cancer_sum": 0.0
+    }
+  },
+  "interpretation_boundary": [
+    "The primary source-rebuilt analysis uses individual baseline-to-observed-follow-up interview intervals. Death is known only at a follow-up interview, so its timing is an upper bound rather than an exact death date.",
+    "The legacy-compatible follow-up convention is audited because it censors all non-events at 5.5 years.",
+    "The wave-aware sensitivity censors at the last confirmed post-baseline wave and excludes participants with no post-baseline record.",
+    "The disease mapping uses carried-forward and incident 2015 conditions; it must be reported as a source-defined reconstruction rather than assumed equivalent to the legacy placeholder fields."
+  ]
+}

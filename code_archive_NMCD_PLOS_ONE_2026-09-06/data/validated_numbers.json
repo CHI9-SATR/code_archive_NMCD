@@ -1,0 +1,607 @@
+{
+  "charls": {
+    "perSD_acm": [
+      1.076,
+      1.037,
+      1.116,
+      0.00011
+    ]
+  },
+  "nhanes6": {
+    "perSD_acm": [
+      1.095,
+      1.055,
+      1.138,
+      2.6e-06
+    ],
+    "perSD_cvd": [
+      1.23,
+      1.149,
+      1.317,
+      2.4e-09
+    ]
+  },
+  "crp_pooled": {
+    "CRPset_perSD": [
+      1.146,
+      1.105,
+      1.188,
+      1.6e-13
+    ],
+    "NoCRP_perSD": [
+      1.141,
+      1.086,
+      1.2,
+      2.1e-07
+    ]
+  },
+  "cycI_rich": [
+    {
+      "set": "lab3_crp_tc_hdl",
+      "Disc_n": 281,
+      "Disc_deaths": 8,
+      "CL_n": 735,
+      "CL_deaths": 12,
+      "HR": 1.57,
+      "CI_low": 0.64,
+      "CI_high": 3.87,
+      "P": 0.322
+    },
+    {
+      "set": "full6_crp_tc_hdl_sbp_dbp_bmi",
+      "Disc_n": 154,
+      "Disc_deaths": 9,
+      "CL_n": 862,
+      "CL_deaths": 11,
+      "HR": 4.39,
+      "CI_low": 1.8,
+      "CI_high": 10.73,
+      "P": 0.001
+    },
+    {
+      "set": "full8_+creat+glu",
+      "Disc_n": 150,
+      "Disc_deaths": 9,
+      "CL_n": 866,
+      "CL_deaths": 11,
+      "HR": 4.35,
+      "CI_low": 1.78,
+      "CI_high": 10.63,
+      "P": 0.001
+    },
+    {
+      "set": "full6_nocrp",
+      "Disc_n": 153,
+      "Disc_deaths": 9,
+      "CL_n": 863,
+      "CL_deaths": 11,
+      "HR": 4.67,
+      "CI_low": 1.92,
+      "CI_high": 11.38,
+      "P": 0.001
+    }
+  ],
+  "cindex_delta": {
+    "charls_base_dm_delta": 0.0006,
+    "nhanes6_base_dm_delta": 0.0004
+  },
+  "cycIJ_pooled": {
+    "I": {
+      "lab3_crp_tc_hdl": {
+        "Disc_n": 281,
+        "Disc_deaths": 8,
+        "CL_n": 735,
+        "CL_deaths": 12,
+        "HR": 1.57,
+        "CI_low": 0.64,
+        "CI_high": 3.87,
+        "P": 0.3225
+      },
+      "full6_crp_tc_hdl_sbp_dbp_bmi": {
+        "Disc_n": 154,
+        "Disc_deaths": 9,
+        "CL_n": 862,
+        "CL_deaths": 11,
+        "HR": 4.39,
+        "CI_low": 1.8,
+        "CI_high": 10.73,
+        "P": 0.0012
+      },
+      "full8_+creat+glu": {
+        "Disc_n": 151,
+        "Disc_deaths": 9,
+        "CL_n": 865,
+        "CL_deaths": 11,
+        "HR": 4.33,
+        "CI_low": 1.77,
+        "CI_high": 10.58,
+        "P": 0.0013
+      },
+      "full6_nocrp": {
+        "Disc_n": 153,
+        "Disc_deaths": 9,
+        "CL_n": 863,
+        "CL_deaths": 11,
+        "HR": 4.67,
+        "CI_low": 1.92,
+        "CI_high": 11.38,
+        "P": 0.0007
+      }
+    },
+    "J": {
+      "lab3_crp_tc_hdl": {
+        "Disc_n": 282,
+        "Disc_deaths": 3,
+        "CL_n": 697,
+        "CL_deaths": 5,
+        "HR": 1.5,
+        "CI_low": 0.35,
+        "CI_high": 6.32,
+        "P": 0.5842
+      },
+      "full6_crp_tc_hdl_sbp_dbp_bmi": {
+        "Disc_n": 113,
+        "Disc_deaths": 2,
+        "CL_n": 866,
+        "CL_deaths": 6,
+        "HR": 2.56,
+        "CI_low": 0.51,
+        "CI_high": 12.86,
+        "P": 0.2525
+      },
+      "full8_+creat+glu": {
+        "Disc_n": 111,
+        "Disc_deaths": 1,
+        "CL_n": 868,
+        "CL_deaths": 7,
+        "HR": 1.1,
+        "CI_low": 0.13,
+        "CI_high": 9.05,
+        "P": 0.9302
+      },
+      "full6_nocrp": {
+        "Disc_n": 104,
+        "Disc_deaths": 1,
+        "CL_n": 875,
+        "CL_deaths": 7,
+        "HR": 1.19,
+        "CI_low": 0.14,
+        "CI_high": 9.72,
+        "P": 0.8736
+      }
+    },
+    "IJ_pooled": {
+      "lab3_crp_tc_hdl": {
+        "Disc_n": 559,
+        "Disc_deaths": 12,
+        "CL_n": 1429,
+        "CL_deaths": 15,
+        "HR": 1.83,
+        "CI_low": 0.86,
+        "CI_high": 3.93,
+        "P": 0.1188
+      },
+      "full6_crp_tc_hdl_sbp_dbp_bmi": {
+        "Disc_n": 261,
+        "Disc_deaths": 11,
+        "CL_n": 1727,
+        "CL_deaths": 16,
+        "HR": 4.21,
+        "CI_low": 1.93,
+        "CI_high": 9.14,
+        "P": 0.0003
+      },
+      "full8_+creat+glu": {
+        "Disc_n": 262,
+        "Disc_deaths": 10,
+        "CL_n": 1726,
+        "CL_deaths": 17,
+        "HR": 3.48,
+        "CI_low": 1.58,
+        "CI_high": 7.68,
+        "P": 0.002
+      },
+      "full6_nocrp": {
+        "Disc_n": 252,
+        "Disc_deaths": 10,
+        "CL_n": 1736,
+        "CL_deaths": 17,
+        "HR": 3.85,
+        "CI_low": 1.75,
+        "CI_high": 8.46,
+        "P": 0.0008
+      }
+    },
+    "IJ_stratified": {
+      "lab3_crp_tc_hdl": {
+        "Disc_n": 559,
+        "Disc_deaths": 12,
+        "CL_n": 1429,
+        "CL_deaths": 15,
+        "HR": 1.82,
+        "CI_low": 0.85,
+        "CI_high": 3.91,
+        "P": 0.1242
+      },
+      "full6_crp_tc_hdl_sbp_dbp_bmi": {
+        "Disc_n": 261,
+        "Disc_deaths": 11,
+        "CL_n": 1727,
+        "CL_deaths": 16,
+        "HR": 4.14,
+        "CI_low": 1.9,
+        "CI_high": 9.01,
+        "P": 0.0004
+      },
+      "full8_+creat+glu": {
+        "Disc_n": 262,
+        "Disc_deaths": 10,
+        "CL_n": 1726,
+        "CL_deaths": 17,
+        "HR": 3.41,
+        "CI_low": 1.54,
+        "CI_high": 7.53,
+        "P": 0.0024
+      },
+      "full6_nocrp": {
+        "Disc_n": 252,
+        "Disc_deaths": 10,
+        "CL_n": 1736,
+        "CL_deaths": 17,
+        "HR": 3.79,
+        "CI_low": 1.72,
+        "CI_high": 8.34,
+        "P": 0.001
+      }
+    },
+    "IJ_persd": {
+      "full6_crp_tc_hdl_sbp_dbp_bmi": [
+        1.224,
+        1.126,
+        1.33,
+        "1.8e-06"
+      ],
+      "lab3_crp_tc_hdl": [
+        1.352,
+        1.23,
+        1.487,
+        "4.0e-10"
+      ],
+      "full6_nocrp": [
+        1.183,
+        1.084,
+        1.29,
+        "1.6e-04"
+      ]
+    }
+  },
+  "reclassification_metrics": {
+    "CHARLS": {
+      "n": 12436,
+      "deaths": 852,
+      "horizon_y": 5.5,
+      "Cindex_base": 0.7771,
+      "Cindex_ext": 0.7777,
+      "Cindex_delta_global": 0.0006,
+      "lowrisk_n": 6462,
+      "lowrisk_deaths": 151,
+      "Cindex_base_subgroup": 0.7153,
+      "Cindex_ext_subgroup": 0.7152,
+      "Cindex_delta_subgroup": -0.0001,
+      "NRI_events": -0.1925,
+      "NRI_nonevents": 0.1865,
+      "NRI_continuous": -0.006,
+      "IDI": 0.0015
+    },
+    "NHANES6": {
+      "n": 17036,
+      "deaths": 3138,
+      "horizon_y": 9.17,
+      "Cindex_base": 0.772,
+      "Cindex_ext": 0.7724,
+      "Cindex_delta_global": 0.0004,
+      "lowrisk_n": 7041,
+      "lowrisk_deaths": 502,
+      "Cindex_base_subgroup": 0.6576,
+      "Cindex_ext_subgroup": 0.6573,
+      "Cindex_delta_subgroup": -0.0003,
+      "NRI_events": -0.1887,
+      "NRI_nonevents": 0.2397,
+      "NRI_continuous": 0.0511,
+      "IDI": 0.0001
+    },
+    "CRP pool": {
+      "n": 5835,
+      "deaths": 308,
+      "horizon_y": 3.58,
+      "Cindex_base": 0.7658,
+      "Cindex_ext": 0.7882,
+      "Cindex_delta_global": 0.0223,
+      "lowrisk_n": 1645,
+      "lowrisk_deaths": 27,
+      "Cindex_base_subgroup": 0.7107,
+      "Cindex_ext_subgroup": 0.7176,
+      "Cindex_delta_subgroup": 0.0069,
+      "NRI_events": 0.039,
+      "NRI_nonevents": 0.252,
+      "NRI_continuous": 0.291,
+      "IDI": 0.0142
+    },
+    "full6 I+J": {
+      "n": 5761,
+      "deaths": 288,
+      "horizon_y": 2.83,
+      "Cindex_base": 0.7607,
+      "Cindex_ext": 0.7703,
+      "Cindex_delta_global": 0.0096,
+      "lowrisk_n": 1987,
+      "lowrisk_deaths": 27,
+      "Cindex_base_subgroup": 0.7136,
+      "Cindex_ext_subgroup": 0.7333,
+      "Cindex_delta_subgroup": 0.0197,
+      "NRI_events": -0.0417,
+      "NRI_nonevents": 0.1431,
+      "NRI_continuous": 0.1014,
+      "IDI": 0.0025
+    }
+  },
+  "benchmark_linear_composite": {
+    "CHARLS|DM_z": {
+      "index": "DM_z",
+      "perSD_HR": 1.076,
+      "perSD_CI": [
+        1.04,
+        1.12
+      ],
+      "HR": 1.15,
+      "CI": [
+        0.78,
+        1.7
+      ],
+      "P": 0.4845,
+      "disc_n": 1288,
+      "cl_n": 5174,
+      "disc_deaths": 32,
+      "cl_deaths": 119,
+      "NRI": -0.006
+    },
+    "CHARLS|Lin": {
+      "index": "Lin",
+      "perSD_HR": 1.5,
+      "perSD_CI": [
+        1.31,
+        1.72
+      ],
+      "HR": 1.026,
+      "CI": [
+        0.71,
+        1.48
+      ],
+      "P": 0.8898,
+      "disc_n": 1609,
+      "cl_n": 4853,
+      "disc_deaths": 38,
+      "cl_deaths": 113,
+      "NRI": 0.2076
+    },
+    "CHARLS|CTI": {
+      "index": "CTI",
+      "perSD_HR": 1.568,
+      "perSD_CI": [
+        1.37,
+        1.79
+      ],
+      "HR": 1.064,
+      "CI": [
+        0.76,
+        1.5
+      ],
+      "P": 0.7198,
+      "disc_n": 1989,
+      "cl_n": 4473,
+      "disc_deaths": 49,
+      "cl_deaths": 102,
+      "NRI": 0.1632
+    },
+    "CHARLS|CHG": {
+      "index": "CHG",
+      "perSD_HR": 1.345,
+      "perSD_CI": [
+        1.13,
+        1.6
+      ],
+      "HR": 0.867,
+      "CI": [
+        0.61,
+        1.24
+      ],
+      "P": 0.4306,
+      "disc_n": 1947,
+      "cl_n": 4515,
+      "disc_deaths": 43,
+      "cl_deaths": 108,
+      "NRI": 0.0735
+    },
+    "NHANES6|DM_z": {
+      "index": "DM_z",
+      "perSD_HR": 1.095,
+      "perSD_CI": [
+        1.05,
+        1.14
+      ],
+      "HR": 0.967,
+      "CI": [
+        0.79,
+        1.18
+      ],
+      "P": 0.7435,
+      "disc_n": 1958,
+      "cl_n": 5083,
+      "disc_deaths": 132,
+      "cl_deaths": 370,
+      "NRI": 0.0511
+    },
+    "NHANES6|Lin": {
+      "index": "Lin",
+      "perSD_HR": 1.1,
+      "perSD_CI": [
+        1.01,
+        1.2
+      ],
+      "HR": 0.93,
+      "CI": [
+        0.75,
+        1.15
+      ],
+      "P": 0.4945,
+      "disc_n": 1565,
+      "cl_n": 5476,
+      "disc_deaths": 113,
+      "cl_deaths": 389,
+      "NRI": -0.0492
+    },
+    "CRP pool|DM_z": {
+      "index": "DM_z",
+      "perSD_HR": 1.146,
+      "perSD_CI": [
+        1.1,
+        1.19
+      ],
+      "HR": 1.485,
+      "CI": [
+        1.13,
+        1.96
+      ],
+      "P": 0.0051,
+      "disc_n": 635,
+      "cl_n": 1857,
+      "disc_deaths": 75,
+      "cl_deaths": 165,
+      "NRI": 0.291
+    },
+    "CRP pool|Lin": {
+      "index": "Lin",
+      "perSD_HR": 1.087,
+      "perSD_CI": [
+        0.98,
+        1.2
+      ],
+      "HR": 1.14,
+      "CI": [
+        0.83,
+        1.57
+      ],
+      "P": 0.4275,
+      "disc_n": 646,
+      "cl_n": 1846,
+      "disc_deaths": 48,
+      "cl_deaths": 192,
+      "NRI": 0.0238
+    },
+    "CRP pool|CTI": {
+      "index": "CTI",
+      "perSD_HR": 1.088,
+      "perSD_CI": [
+        0.62,
+        1.91
+      ],
+      "HR": null,
+      "CI": null,
+      "P": null,
+      "disc_n": 0,
+      "cl_n": 0,
+      "disc_deaths": 0,
+      "cl_deaths": 0,
+      "NRI": 0.0347
+    },
+    "CRP pool|CHG": {
+      "index": "CHG",
+      "perSD_HR": 1.268,
+      "perSD_CI": [
+        1.07,
+        1.5
+      ],
+      "HR": 1.346,
+      "CI": [
+        0.85,
+        2.13
+      ],
+      "P": 0.202,
+      "disc_n": 186,
+      "cl_n": 1023,
+      "disc_deaths": 24,
+      "cl_deaths": 84,
+      "NRI": 0.115
+    },
+    "full6 I+J|DM_z": {
+      "index": "DM_z",
+      "perSD_HR": 1.224,
+      "perSD_CI": [
+        1.13,
+        1.33
+      ],
+      "HR": 4.205,
+      "CI": [
+        1.93,
+        9.14
+      ],
+      "P": 0.0003,
+      "disc_n": 261,
+      "cl_n": 1726,
+      "disc_deaths": 11,
+      "cl_deaths": 16,
+      "NRI": 0.1014
+    },
+    "full6 I+J|Lin": {
+      "index": "Lin",
+      "perSD_HR": 1.192,
+      "perSD_CI": [
+        0.91,
+        1.57
+      ],
+      "HR": 1.33,
+      "CI": [
+        0.55,
+        3.23
+      ],
+      "P": 0.5279,
+      "disc_n": 531,
+      "cl_n": 1456,
+      "disc_deaths": 7,
+      "cl_deaths": 20,
+      "NRI": 0.0119
+    },
+    "full6 I+J|CTI": {
+      "index": "CTI",
+      "perSD_HR": 1.144,
+      "perSD_CI": [
+        0.62,
+        2.11
+      ],
+      "HR": null,
+      "CI": null,
+      "P": null,
+      "disc_n": 0,
+      "cl_n": 0,
+      "disc_deaths": 0,
+      "cl_deaths": 0,
+      "NRI": 0.0312
+    },
+    "full6 I+J|CHG": {
+      "index": "CHG",
+      "perSD_HR": 0.917,
+      "perSD_CI": [
+        0.62,
+        1.35
+      ],
+      "HR": null,
+      "CI": null,
+      "P": null,
+      "disc_n": 0,
+      "cl_n": 0,
+      "disc_deaths": 0,
+      "cl_deaths": 0,
+      "NRI": 0.1225
+    }
+  }
+}

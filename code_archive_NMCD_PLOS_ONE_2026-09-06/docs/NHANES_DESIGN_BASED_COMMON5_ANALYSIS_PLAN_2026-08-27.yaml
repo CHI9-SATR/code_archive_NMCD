@@ -1,0 +1,15 @@
+research_question: Does the primary NHANES common-five mortality association persist when its variance is estimated using public NHANES masked survey-design variables?
+estimand: Age- and sex-adjusted, per-1-SD common-five distance association with all-cause mortality in the 2001-2016 NHANES analytic subpopulation.
+sample_unit: NHANES participant; Taylor linearization is aggregated at masked PSU within masked stratum.
+groups_or_exposures: [DM_common5_z]
+outcomes: [all-cause mortality (died), follow-up time (fu_years)]
+repeated_or_hierarchical_structure: Survey participants clustered in SDMVPSU and stratified by SDMVSTRA; baseline hazard stratified by survey wave.
+missing_data_plan: Complete cases for the original five score markers and model variables, matching the manuscript common-five component; no imputation.
+models_or_tests: [Sampling-weighted Breslow Cox model with Taylor-linearized masked-PSU variance and t inference using design degrees of freedom.]
+effect_estimates: [hazard ratio per 1-SD common-five distance]
+uncertainty_intervals: [95% t-based confidence interval]
+multiplicity_control: Not applicable to this single primary sensitivity.
+diagnostics: [SEQN linkage completeness, design-field availability, point-estimate comparison with prior weighted Cox, score-equation convergence, PSU/stratum degrees of freedom.]
+sensitivity_analyses: [Prior lifelines sampling-weighted robust-variance model retained as a non-design-based comparator.]
+planned_software: [Python 3.12, NumPy, pandas, SciPy, lifelines]
+execution_status: NOT_EXECUTED

@@ -1,0 +1,138 @@
+plan_version: 1.1
+status: design_sensitivity_executed
+
+activation_gate:
+  data_sufficiency: INSUFFICIENT
+  critical_gap: "The supplied NHANES analytic files contain a sampling-weight field but no SDMVPSU or SDMVSTRA, preventing design-based variance estimation."
+  cleaning_or_derivation_can_repair: false
+  web_evidence_methodologically_appropriate: true
+  acquisition_activated: true
+
+crawl_gate:
+  crawl_necessity: BLOCKED
+  existing_data_checked: true
+  official_download_checked: true
+  open_repository_checked: not_needed
+  paid_licensed_source_checked: not_needed
+  authorized_export_checked: not_needed
+  rejection_reasons:
+    existing_data: "PSU and strata cannot be derived from weights, wave labels, biomarkers or mortality fields."
+    crawling: "Official CDC demographic XPT downloads are adequate; crawling is unnecessary."
+  permission_status: "Use ordinary official CDC public-file downloads and retain original files."
+  justification: "Not applicable: no crawling proposed."
+
+research_link:
+  research_question: "Are the reported NHANES cardiometabolic-distance mortality associations robust to complex-survey variance estimation?"
+  intended_inference: "Survey-design-aware sensitivity estimates, explicitly distinct from the current robust-variance sensitivity."
+  unit_of_analysis: "NHANES participant, linked by SEQN to the existing analytic cohorts."
+  constructs:
+    - "Masked variance pseudo-PSU"
+    - "Masked variance pseudo-stratum"
+    - "Survey cycle"
+    - "Existing MEC examination weight"
+  observable_signals:
+    - "SDMVPSU"
+    - "SDMVSTRA"
+    - "SEQN"
+    - "SDDSRVYR"
+    - "WTMEC2YR"
+
+scope:
+  population: "Participants retained in the existing NHANES common-five (2001-2016) and exploratory full6 (1999-2000, 2015-2018) analytic cohorts."
+  time_range: "1999-2000 through 2017-2018, restricted to the ten required public demographic files."
+  geography: "United States."
+  languages:
+    - "English documentation"
+  inclusion_rules:
+    - "Download only the official NHANES demographic XPT files for DEMO, DEMO_B, DEMO_C, DEMO_D, DEMO_E, DEMO_F, DEMO_G, DEMO_H, DEMO_I and DEMO_J."
+    - "Retain only source fields SEQN, SDMVPSU, SDMVSTRA, SDDSRVYR and WTMEC2YR after the user approves the field audit."
+  exclusion_rules:
+    - "Do not alter or overwrite any existing project analytic input."
+    - "Do not collect restricted geocoded or respondent-identifying fields."
+  sampling_rule: "Census of records in each selected official demographic file; no webpage sampling or crawling."
+  stopping_rule: "Stop after the ten named XPT files and their CDC documentation pages have been preserved and audited."
+  expected_volume: "Ten XPT files, approximately 3-11 MB each according to CDC listing."
+
+source_options:
+  - name: "CDC NHANES demographics page"
+    official_url: "https://wwwn.cdc.gov/Nchs/Nhanes/Search/DataPage.aspx?Component=Demographics"
+    fit: "Primary official download index for every required public demographic file."
+  - name: "CDC cycle-specific demographic documentation"
+    official_url: "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DEMO_I.htm"
+    fit: "Confirms field meanings for SEQN, SDMVPSU and SDMVSTRA; equivalent cycle documentation must be retained for each file."
+
+selected_source:
+  name: "CDC/NCHS NHANES public demographic XPT files"
+  official_url: "https://wwwn.cdc.gov/Nchs/Nhanes/Search/DataPage.aspx?Component=Demographics"
+  source_family: "Official public health survey files"
+  access_route: "Manual download from the official CDC demographics page; no API, login or crawler."
+  access_status: free
+  price_model: "No charge indicated on the official public download page."
+  price_verified_on: "2026-08-27"
+  license: "CDC public-data terms; verify and retain the displayed data-user agreement at download."
+  research_use_rights: "Public use for the proposed secondary analysis, subject to the CDC data-user agreement and documentation retained with the raw files."
+  export_limits: "No bulk extraction or redistribution of participant-level files in the code release."
+  free_alternative: "None needed."
+  selection_reason: "It is the first adequate lawful source and directly contains the two missing survey-design fields."
+
+output:
+  format: xpt
+  record_key: "SEQN"
+  content_fields:
+    - "SEQN"
+    - "SDMVPSU"
+    - "SDMVSTRA"
+    - "SDDSRVYR"
+    - "WTMEC2YR"
+  provenance_fields:
+    - "source_name"
+    - "source_url_or_record_id"
+    - "collected_at"
+    - "query_or_filter"
+    - "page_or_cursor"
+    - "raw_record_reference"
+
+compliance:
+  official_documentation_checked: true
+  terms_checked: pending_user_download
+  robots_checked_if_crawling: not_applicable
+  privacy_reviewed: true
+  ethics_reviewed: true
+  copyright_reviewed: true
+  unresolved_items:
+    - "The user must preserve the exact data-user agreement/terms displayed at download."
+    - "The user must approve the returned field-level audit before any merge or survey-design analysis."
+
+pilot:
+  target_size: "One official demographic XPT file (DEMO_I) and its documentation page; inspect 10-50 rows read-only."
+  status: completed
+  critical_fields_present: true
+  parsing_accuracy_checked: true
+  missingness_summary: "No missing values in SEQN, SDMVPSU, SDMVSTRA, SDDSRVYR or WTMEC2YR in DEMO_I."
+  duplicate_summary: "No duplicate SEQN records in DEMO_I."
+  bias_notes:
+    - "Masked variance units are the public-use variance variables, not true PSU/strata."
+  decision: "passed_for_full_collection_by_author_A_2026-08-27"
+
+full_collection:
+  status: completed_pending_user_audit
+  raw_files:
+    - DEMO.XPT
+    - DEMO_B.XPT
+    - DEMO_C.XPT
+    - DEMO_D.XPT
+    - DEMO_E.XPT
+    - DEMO_F.XPT
+    - DEMO_G.XPT
+    - DEMO_H.XPT
+    - DEMO_I.XPT
+    - DEMO_J.XPT
+  data_dictionary: "docs/data_audit/NHANES_DEMOGRAPHICS_FULL_COLLECTION_AUDIT_2026-08-27.md"
+  collection_log: "docs/data_audit/nhanes_demographics_collection_log_2026-08-27.json"
+  final_record_count: 101316
+  known_failures: []
+
+post_collection_review:
+  user_decision: approved_by_author_A_2026-08-27
+  requested_changes: []
+  cleaning_handoff: "Completed: a processing copy linked only SEQN, SDMVPSU, SDMVSTRA, SDDSRVYR and WTMEC2YR to the 2001-2016 common-five analytic cohort."
